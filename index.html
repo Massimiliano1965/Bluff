@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bluff</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#EDE9E1">
+<style>
+:root{--bg:#EDE9E1;--tx:#2C2C2A;--mu:#5F5E5A;--oc:#B8862F;--ln:#B4B2A9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#232220;--tx:#EDE9E1;--mu:#B4B2A9;--oc:#C99A3E;--ln:#5F5E5A}}
+:root[data-theme="dark"]{--bg:#232220;--tx:#EDE9E1;--mu:#B4B2A9;--oc:#C99A3E;--ln:#5F5E5A}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,"Times New Roman",serif}
+.v{height:100%;display:flex;flex-direction:column;padding:20px;max-width:520px;margin:0 auto}
+.v[hidden]{display:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--oc);outline-offset:3px}
+.big{margin:auto;background:var(--oc);color:#2C2C2A;border-radius:50%;width:210px;height:210px;font-size:22px;font-weight:bold;padding:24px;line-height:1.2}
+.lnk{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mu);font-size:15px;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:14px;min-height:40px}
+.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{margin:auto 0;padding:8px 0}
+.t{color:var(--mu);font-size:14px;margin:0 0 14px}
+.g{font-size:26px;line-height:1.25;font-weight:bold;margin:0 0 18px}
+.s{font-size:19px;line-height:1.5;margin:0 0 18px}
+.c{font-size:19px;line-height:1.4;font-style:italic;color:var(--mu);margin:0}
+.act{display:flex;gap:10px}
+.act button{flex:1;padding:16px 0;border-radius:10px;font-size:18px}
+.p{background:var(--oc);color:#2C2C2A;font-weight:bold}
+.o{border:1px solid var(--ln)}
+.list{overflow-y:auto;flex:1;margin-top:8px}
+.list button{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--ln);font-size:17px}
+.list span{color:var(--mu);display:inline-block;width:34px;font-size:14px}
+h1{font-size:20px;margin:0}
+</style>
+</head>
+<body>
+
+<section class="v" id="home">
+<button class="big" id="bt"></button>
+<button class="lnk" id="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></svg>Le schede</button>
+</section>
+
+<section class="v" id="sc" hidden>
+<div class="top"><span id="n"></span><button id="vo" aria-label="Ascolta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg></button></div>
+<div class="card"><p class="t" id="ti"></p><p class="g" id="ga"></p><p class="s" id="sm"></p><p class="c" id="ch"></p></div>
+<div class="act"><button class="p" id="an">Ancora</button><button class="o" id="cl">Chiudi</button></div>
+</section>
+
+<section class="v" id="el" hidden>
+<div class="top"><button id="bk" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Le schede</h1><span style="width:24px"></span></div>
+<div class="list" id="ls"></div>
+</section>
+
+<script>
+var C=[
+"L’esca|Le prime facevano schifo, e le fumavi lo stesso.|Non era gusto, era trasgressione. “Smetto quando voglio”, dicevi. Intanto la nicotina si sistemava, senza fare rumore.|Non ti sei attaccato: ti hanno assunto.",
+"Il finto gusto|“Mi piace proprio il sapore.”|Se le Marlboro aumentano e passi alle West, il sapore era un dettaglio. Stai pagando la dose, la marca la scegli dal prezzo.|Un intenditore che cambia marca per risparmiare non è un intenditore.",
+"Lo stress logistico|Fumi per rilassarti.|Intanto conti le scorte, cerchi l’accendino, controlli il tabaccaio, ti agiti in autostrada col pacchetto pieno e niente fuoco. Quello è un secondo lavoro.|Non fumare è licenziarsi.",
+"Il bluff della difficoltà|“Smettere è durissima.”|Stanotte dormirai sette ore senza una sigaretta e non ti sveglierai a strapparti i capelli. La mancanza non è il mostro che ti hanno raccontato.|Il mostro è un bravo ufficio stampa.",
+"La voglia la fabbrica lei|Senti un vuoto e pensi: mi serve una sigaretta.|Quel vuoto è la nicotina dell’ultima che se ne va. Fumi per tornare a zero, non per stare meglio di chi non fuma.|Il criceto costruisce la ruota e poi dice che corre per passione.",
+"Dopo il caffè|Caffè fatto, sigaretta in arrivo.|Il caffè non la chiede: l’hai abbinata tu, mille volte, finché sembrava un pacchetto unico. Il caffè sa di caffè anche da solo.|Un abbonamento che non hai mai firmato.",
+"Dopo mangiato|“Dopo mangiato è la più buona.”|È la più buona perché è la prima dopo ore di astinenza, non perché il pranzo la migliori. Hai fame di dose, non di dessert.|Il premio lo vinci sempre, ma lo paghi tu.",
+"La noia|Non sai cosa fare, quindi accendi.|La noia non sparisce: resta lì identica, solo che adesso hai qualcosa in mano. Ti sei dato un’occupazione, non un’idea.|Hai trasformato il tempo libero in un lavoretto a cottimo.",
+"Lo stress vero|“Con questa ansia mi serve.”|Quando ti calma, ti sta solo togliendo l’agitazione che ha creato lei. Il problema che avevi prima è ancora lì, più il pacchetto.|Un pompiere che appicca gli incendi, per mestiere.",
+"Quello che fuma lì fuori|Lo vedi fumare e ti sembra che se la goda.|Non se la sta godendo: sta facendo rifornimento, come chi riempie il serbatoio. Nessuno ha mai guardato un benzinaio dicendo “che vita”.|Invidiare un tizio che fa il pieno.",
+"Alcol e compagnia|“Con una birra la sigaretta ci vuole.”|È un’abitudine appaiata, come due colleghi che si presentano sempre insieme. La serata esiste anche senza uno dei due, e a volte è pure più lunga.|La festa non l’ha organizzata la nicotina.",
+"“Mi concentro meglio”|“Se non fumo non riesco a lavorare.”|Ti concentri male quando la dose cala, e ti ritrovi normale quando la riprendi. Hai chiamato “aiuto” il ritorno al punto di partenza.|Paghi per tornare a zero, e lo chiami talento.",
+"“Non è il momento giusto”|Adesso no, ci penso dopo l’estate.|Il momento giusto non arriva mai, perché lo posticipa chi ci guadagna a farti aspettare. La nicotina ha l’agenda più fitta del mondo.|Il momento giusto è un’esca con la faccia da calendario.",
+"“Ci ho già provato”|“Io ci ho già provato, e non ha funzionato.”|Ci hai provato tenendo in tasca l’idea che fosse una rinuncia. Non è fallito il tentativo: è rimasta l’esca. Questa volta cambia il punto di vista, non la fatica.|La stessa porta, un’altra chiave.",
+"La forza di volontà|“Serve una forza di volontà che non ho.”|Non c’è nessuna battaglia da vincere, perché dall’altra parte non c’è niente. Se non ti manca niente, non devi resistere a niente.|Non servono muscoli per non prendere un peso.",
+"“È un’amica”|Ti tiene compagnia, ti ascolta, c’è sempre.|Un’amica che ti prende soldi, ti fa uscire sotto la pioggia e ti lascia più nervoso di prima. Quello non è un amico, è un esattore gentile.|Con questi amici, i nemici sono un lusso.",
+"Non rinunci a niente|“Smettendo, perdo qualcosa.”|Elenca cosa: il gusto? Era la dose. Il relax? Era l’ansia di prima. La pausa? Te la tieni. Il bilancio è una colonna vuota.|Non si può rinunciare a una cosa che non c’è.",
+"Il conto|“Tanto non sono mica cifre.”|Non è questione di cifre, è che ogni volta paghi per sentirti normale. Compri a rate la tua stessa tranquillità, e il prezzo sale a ogni giro.|Il pizzo più educato del quartiere.",
+"Il balcone sotto la pioggia|Piove, fa freddo, e sei lì sul balcone.|Nessuno sceglie di stare fuori al gelo per piacere. Lo fai perché la dose lo pretende, e tu obbedisci.|Un padrone che ti manda a prendere freddo.",
+"“Una sola”|Una sola non fa niente.|Una sola non esiste: è l’esca della prima scheda che rimbalza. Una sola è la prima del giro successivo.|Lo stesso trucco, con la faccia di prima.",
+"In macchina|“In auto è l’unico momento in cui sto tranquillo.”|Una mano sul volante, l’altra sul fuoco, un occhio alla strada e uno al posacenere. Non è tranquillità, è multitasking.|Guidare è già un lavoro: il secondo non serve.",
+"L’aperitivo|Spritz in mano, e l’altra mano sembra vuota.|È solo la mano, non un vuoto. Il bicchiere sa di spritz anche senza il fumo davanti, e la serata parte uguale.|Una mano libera non è una mancanza.",
+"Lo stress di lavoro|“Con questo capo, se non fumo esplodo.”|Cinque minuti fuori non risolvono la riunione, la rimandano. Il capo ti aspetta con la stessa faccia, tu con un’ansia in più.|La sigaretta non ha mai risposto a una mail.",
+"I turni|Fine turno, notte lunga, serve qualcosa per tirare avanti.|Quello che ti stanca è il turno, non l’astinenza. La dose ti dà uno scatto che dura quanto il fumo, poi il turno è sempre lì.|Il turno finisce uguale, con o senza.",
+"Lo studio|“Un capitolo, una sigaretta.”|Ti serve per dividere il tempo, non per capire. Il capitolo lo studi uguale con un timer e un bicchiere d’acqua.|Il voto non dipende dal pacchetto.",
+"Solo per compagnia|“Io non fumo davvero, accendo per tenere compagnia.”|Chi accende per compagnia sta già facendo il pieno. Gli altri ti tengono compagnia anche con le mani in tasca.|Una compagnia che costa più di un’amicizia.",
+"La ricompensa|“Dopo questa giornata, me la sono meritata.”|Ti premi con la cosa che ti ha messo nei guai tutto il giorno. Il premio non è un regalo: è la dose rimandata di qualche ora.|Un premio che arriva con la fattura.",
+"L’odore|Tu non lo senti più, gli altri sì.|Il naso si adatta, il cappotto no. Tutto quello che indossi parla per te, con una voce che non hai scelto.|Non è un profumo personale: è un’etichetta.",
+"Quello che controlla|“Io ne fumo due al giorno, le controllo.”|Chi controlla non ha bisogno di dirlo. E se le conti ogni giorno, il pensiero fisso c’è comunque, solo più piccolo.|Se devi dirlo, non lo controlli.",
+"I dubbi dopo qualche giorno|“Sto peggio di prima, forse ho sbagliato.”|Quel fastidio non è la prova che sbagli: è il vecchio inquilino che fa le valigie. Più si agita, più sta per andarsene.|Quando traslocano, fanno sempre rumore.",
+"La creatività|“Gli scrittori fumavano tutti.”|Fumavano, e scrivevano nonostante. Nessun libro l’ha scritto la sigaretta: li hanno scritti loro, tra una e l’altra.|La nicotina non ha mai preso un premio.",
+"Il calo del pomeriggio|Alle quattro crolli e accendi per svegliarti.|Il calo è l’ora, il pranzo, la giornata. La sigaretta non ti sveglia: ti agita, e tu chiami “sveglio” un po’ di tremolio.|Svegliarsi e agitarsi sono due cose.",
+"La serie sul divano|La scena si fa bella e ti alzi per fumare.|Esci proprio nel pezzo migliore, per una cosa che non guarda nemmeno la serie. Ti perdi la trama, e ti sei fermato tu.|Il finale lo stai guardando dal balcone.",
+"L’aereo|Ore di volo senza una sigaretta, e sei atterrato intero.|Non è stato eroismo: non c’era niente da sopportare. Quando non puoi, ti arrangi, e il mostro non si presenta.|Il volo più lungo l’hai già fatto senza.",
+"“Se smetto, ingrasso”|“Smetto e mi metto a mangiare.”|Mangi solo se scambi la mano libera per un vuoto da riempire. Non c’è nessun buco: c’è un’abitudine che cerca un sostituto.|Il biscotto non sostituisce niente: fa il figurante.",
+"“Fa parte di me”|“Io sono un fumatore.”|Non è un tratto di carattere, è un’abitudine comprata a rate. Prima di cominciare eri già te, senza il pacchetto.|Non sei quello che ti sei messo in tasca.",
+"Per festeggiare|“Promozione, nascita, laurea: una ci vuole.”|Festeggi un traguardo con la cosa che non ha mai fatto un traguardo. Il brindisi è tuo, la sigaretta è solo la dose che passava.|Si brinda con lo champagne, non col posacenere.",
+"Di nascosto|Una al volo, che nessuno mi vede.|Ti nascondi dal capo, dai figli, dal vicino. Se devi nasconderti per farla, non è libertà.|Non è un diritto: è un guinzaglio.",
+"“Passo allo svapo”|“Così scalo piano, è diverso.”|Stessa nicotina, altra pompa. Hai cambiato il distributore, non la macchina che ti chiede il pieno.|Cambiare pompa non è cambiare auto.",
+"Il tavolo fuori|“Prenotiamo dove si può fumare.”|La cena la scegli in base al posacenere, non al cibo. Tutta la serata organizzata attorno a una dose.|Scegli il locale per la cena, non per il portacenere.",
+"Il treno|Viaggio lungo, e già pensi a dove fumerai appena scendi.|Per ore sei fermo su un sedile senza nessuna sigaretta, e arrivi intero. Il viaggio lo regge benissimo, è l’abitudine che ti racconta il contrario.|Il binario non ha mai chiesto un accendino.",
+"La fila|Sei in coda alle poste e sembra il momento perfetto.|Non lo è: è solo un momento vuoto. La fila dura uguale, con o senza fumo, e non c’è nessun pacchetto che la accorci.|La fila va avanti anche se non la fumi.",
+"La sala d’attesa|Aspetti il tuo turno e ti agiti.|Non ti serve la dose: ti serve un modo di far passare il tempo. Respira, guarda il soffitto, controlla il telefono. La stanza non ti chiede niente di più.|Aspettare è gratis, se non lo fai a pagamento.",
+"Il litigio|Discussione accesa, e fuori a fumare per calmarti.|Ti calmi perché ti sposti e respiri, non per la sigaretta. L’aria la prendi uguale, il pacchetto non c’entra.|Si respira anche senza dare fuoco a niente.",
+"La festa|Matrimonio, Capodanno, compleanno: una ci sta, è festa.|La festa è già bella senza una dose che non la migliora. Quello che ricordi sono le persone, mica la sigaretta.|Nessuno ricorda una festa dal posacenere.",
+"La vacanza|Sei al mare, in ferie, e la sigaretta fa parte del relax.|Non c’è niente di più rilassante che non dover cercare un tabaccaio in un posto che non conosci. Sdraiato, con le mani libere, in vacanza ci sei per davvero.|La vacanza non si compra col pacchetto.",
+"Dimezzo soltanto|“Magari non smetto, riduco e basta.”|Ridurre significa tenere la fame e razionare il pasto. Ogni sigaretta diventa preziosa, e ci pensi tutto il giorno.|Dimezzare è come stringere il guinzaglio, ma il cane resta tuo.",
+"Il controllo totale|“Io smetto quando voglio, ho tutto sotto controllo.”|Chi controlla non ha bisogno di verificare ogni ora. Se smettere è una scelta, scegli adesso, non domani.|Un controllo che dura solo finché non lo provi.",
+"Fine mese|Sommi le spese e il tabaccaio è una voce enorme.|Lo vedi chiaro solo a fine mese, perché a pezzetti non pesa. Ogni pacchetto sembra niente, ma il conto è la somma di tanti niente.|Cinque euro alla volta si fa un affitto.",
+"Le mani|“Non so cosa fare con le mani.”|Non ti serve un oggetto, ti serve un’abitudine nuova. Le mani si occupano con mille cose, e nessuna ti chiede soldi o fuoco.|Una mano libera è una mano che puoi usare.",
+"Il pacchetto non comanda|Esci di casa e controlli di averlo, sempre.|Per la prima volta puoi uscire senza controllare niente. Non c’è più una scorta da portarti dietro, né un orario da rispettare.|Le tasche leggere sono un lusso discreto.",
+"L’ultima prima di entrare|Davanti all’ufficio ne accendi un’altra, per sicurezza.|Non è per sicurezza: è per la dose, che tra poco non potrai prendere. Entrare senza non è un problema, è un sollievo.|L’ultima non è l’ultima, è la rincorsa.",
+"La telefonata|Squilla il telefono e la mano cerca già il pacchetto.|Quella non è una voglia, è un riflesso. La telefonata funziona uguale senza accendino, e hai pure la mano libera per prendere appunti.|Il telefono non ha mai richiesto del fumo.",
+"La brutta notizia|Notizia pessima, e subito: una sigaretta.|La notizia resta quella, e adesso hai pure il pacchetto in mano. Non cambia niente, tranne che ti sei dato qualcosa da fare mentre ci pensi.|La sigaretta non ha mai risolto un problema.",
+"Chi ha già smesso|Vedi chi ha smesso e ricade, e pensi: allora è davvero impossibile.|Non è impossibile: chi ricade tiene ancora la convinzione che sia una rinuncia. Il problema non è il pacchetto, è l’idea che ti manchi qualcosa.|Si ricade solo se si crede di aver perso qualcosa.",
+"E poi cosa faccio?|“Senza sigaretta, come riempio la giornata?”|Quel tempo non è sparito, era occupato da una routine. Ora è tuo: puoi riempirlo come vuoi, anche con niente.|Il tempo libero non è un buco da riempire.",
+"“Me ne offri una?”|Un amico te la chiede, e sembra scortese rifiutare.|Offrire una sigaretta non è un favore, è passare la dose. Rifiutare è educato, e salta fuori che nessuno si offende.|Il pacchetto non è una questione di galateo.",
+"Il tabaccaio sotto casa|Passi davanti all’insegna e sai già che entrerai.|Quella strada non è il problema, il problema è l’abitudine di fermarti. Puoi passare oltre, e il negozio resta lì, indifferente.|Il tabaccaio non ti invita, ti aspetta.",
+"Il giorno dopo|Ti svegli senza aver fumato e aspetti la catastrofe.|Non arriva: arriva un giorno uguale agli altri, con la mattina leggera. Il mostro, quando lo cerchi, non è in casa.|La catastrofe annunciata si è presa un giorno libero.",
+"Il giro finito|Hai letto tutte le schede e pensi: e adesso?|Adesso non c’è niente da vincere, niente da resistere. Ogni scheda ha solo tolto un pezzo di bluff. Quando non crederai più a nessuno, non ti servirà nemmeno questa.|Le schede finiscono, il bluff pure."
+].map(function(r){var a=r.split("|");return{t:a[0],g:a[1],s:a[2],c:a[3]}});
+
+var BTN=["Ci risiamo","Rieccola","Sto per accenderla","Parte il solito film","Adesso proprio","Ecco il bluff"];
+function R(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function Wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function $(i){return document.getElementById(i)}
+
+var ap=R("ap",0)+1;Wr("ap",ap);
+$("bt").textContent=ap<=3?"Voglio fumare":BTN[Math.floor(Math.random()*BTN.length)];
+
+function draw(){
+  var d=R("deck",[]);
+  if(!d.length){d=C.map(function(_,i){return i});for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=d[i];d[i]=d[j];d[j]=x}}
+  var k=d.pop();Wr("deck",d);return k;
+}
+
+var cur=0,seq=false;
+function go(n){["home","sc","el"].forEach(function(v){$(v).hidden=v!==n});stop()}
+function show(i){
+  cur=i;var c=C[i];
+  $("n").textContent=seq?(i+1)+" / "+C.length:"";
+  $("ti").textContent=c.t;$("ga").textContent=c.g;$("sm").textContent=c.s;$("ch").textContent=c.c;
+  go("sc");
+}
+var talking=false;
+function stop(){try{speechSynthesis.cancel()}catch(e){}talking=false}
+function speak(){
+  if(talking){stop();return}
+  try{
+    var c=C[cur],u=new SpeechSynthesisUtterance(c.g+" "+c.s+" "+c.c);
+    u.lang="it-IT";u.onend=function(){talking=false};
+    talking=true;speechSynthesis.speak(u);
+  }catch(e){talking=false}
+}
+
+$("bt").onclick=function(){seq=false;show(draw())};
+$("lk").onclick=function(){go("el")};
+$("bk").onclick=function(){go("home")};
+$("cl").onclick=function(){go("home")};
+$("vo").onclick=speak;
+$("an").onclick=function(){if(seq){show((cur+1)%C.length)}else{show(draw())}};
+
+var L=$("ls");
+C.forEach(function(c,i){
+  var b=document.createElement("button");
+  var s=document.createElement("span");s.textContent=i+1;
+  b.appendChild(s);b.appendChild(document.createTextNode(c.t));
+  b.onclick=function(){seq=true;show(i)};
+  L.appendChild(b);
+});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+</body>
+</html>
