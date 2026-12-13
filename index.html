@@ -35,23 +35,35 @@ button:focus-visible{outline:2px solid var(--oc);outline-offset:3px}
 .list button{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--ln);font-size:17px}
 .list span{color:var(--mu);display:inline-block;width:34px;font-size:14px}
 h1{font-size:20px;margin:0}
+.row{display:flex;justify-content:center;gap:10px}
+.star.on path{fill:var(--oc);stroke:var(--oc)}
+.tabs{display:flex;gap:8px;margin:10px 0 4px}
+.tabs button{flex:1;padding:10px 0;border-radius:8px;border:1px solid var(--ln);font-size:16px}
+.tabs button.on{background:var(--oc);color:#2C2C2A;border-color:var(--oc);font-weight:bold}
+.jimg{width:96px;height:96px;border-radius:18px;margin:0 0 14px}
+.vuoto{color:var(--mu);padding:24px 4px;font-size:16px}
+.ttl{text-align:center;padding-top:8px}
+.ttl b{display:block;font-size:34px;letter-spacing:1px}
+.ttl span{color:var(--mu);font-size:16px}
 </style>
 </head>
 <body>
 
 <section class="v" id="home">
+<div class="ttl"><b>Bluff</b><span>101 riflessioni + 1 jolly</span></div>
 <button class="big" id="bt"></button>
-<button class="lnk" id="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></svg>Le schede</button>
+<div class="row"><button class="lnk" id="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></svg>Le riflessioni</button><button class="lnk" id="lf"><svg class="ic star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>Preferiti</button></div>
 </section>
 
 <section class="v" id="sc" hidden>
-<div class="top"><span id="n"></span><button id="vo" aria-label="Ascolta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg></button></div>
-<div class="card"><p class="t" id="ti"></p><p class="g" id="ga"></p><p class="s" id="sm"></p><p class="c" id="ch"></p></div>
+<div class="top"><span id="n"></span><button id="fv" aria-label="Preferito"><svg class="ic star" id="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg></button></div>
+<div class="card"><img class="jimg" id="jm" src="icon-192.png" alt="" hidden><p class="t" id="ti"></p><p class="g" id="ga"></p><p class="s" id="sm"></p><p class="c" id="ch"></p></div>
 <div class="act"><button class="p" id="an">Ancora</button><button class="o" id="cl">Chiudi</button></div>
 </section>
 
 <section class="v" id="el" hidden>
-<div class="top"><button id="bk" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Le schede</h1><span style="width:24px"></span></div>
+<div class="top"><button id="bk" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>101 riflessioni + 1 jolly</h1><span style="width:24px"></span></div>
+<div class="tabs"><button id="ta">Tutte</button><button id="tf">Preferiti</button></div>
 <div class="list" id="ls"></div>
 </section>
 
@@ -116,57 +128,106 @@ var C=[
 "“Me ne offri una?”|Un amico te la chiede, e sembra scortese rifiutare.|Offrire una sigaretta non è un favore, è passare la dose. Rifiutare è educato, e salta fuori che nessuno si offende.|Il pacchetto non è una questione di galateo.",
 "Il tabaccaio sotto casa|Passi davanti all’insegna e sai già che entrerai.|Quella strada non è il problema, il problema è l’abitudine di fermarti. Puoi passare oltre, e il negozio resta lì, indifferente.|Il tabaccaio non ti invita, ti aspetta.",
 "Il giorno dopo|Ti svegli senza aver fumato e aspetti la catastrofe.|Non arriva: arriva un giorno uguale agli altri, con la mattina leggera. Il mostro, quando lo cerchi, non è in casa.|La catastrofe annunciata si è presa un giorno libero.",
-"Il giro finito|Hai letto tutte le schede e pensi: e adesso?|Adesso non c’è niente da vincere, niente da resistere. Ogni scheda ha solo tolto un pezzo di bluff. Quando non crederai più a nessuno, non ti servirà nemmeno questa.|Le schede finiscono, il bluff pure."
+"Il giro finito|Hai letto tutte le schede e pensi: e adesso?|Adesso non c’è niente da vincere, niente da resistere. Ogni scheda ha solo tolto un pezzo di bluff. Quando non crederai più a nessuno, non ti servirà nemmeno questa.|Le schede finiscono, il bluff pure.",
+"Appena sveglio|La prima della giornata è sempre la più necessaria.|Sei stato sette ore senza e non è successo niente. La fretta di accenderla è solo l’abitudine che si presenta puntuale, prima ancora del caffè.|Una sveglia che non hai mai impostato.",
+"L’estate|D’estate, di sera, fuori: è il momento più bello per una.|La sera è bella da sola: l’aria, il fresco, le voci. La sigaretta si è solo seduta al tavolo senza essere invitata.|La serata non ha bisogno di sponsor.",
+"Il pacchetto bello|Il pacchetto è elegante, mica brutto.|Gli hanno dato colori, forma e nome per farti sentire uno che sceglie. Dentro c’è sempre la stessa cosa, impacchettata meglio.|Il regalo più curato è quello che non hai chiesto.",
+"Le leggere|“Prendo le leggere, così è diverso.”|Se sono leggere ne fumi di più, per arrivare alla stessa dose. Hai cambiato la scatola, non il bisogno.|Un’etichetta nuova su un vecchio debito.",
+"La vocina|Una vocina dice: “Una e poi basta.”|Non sei tu a parlare, è la dose che si fa sentire. Tu non ci pensavi, finché non ha parlato lei.|Se ti parla così spesso, vuole qualcosa.",
+"Il divieto|“Qui non si può”, che palle.|Ti dà fastidio un divieto per una cosa che due minuti prima non ti serviva. Il fastidio è tutto nell’aspettativa, non nell’aria che respiri.|Un divieto non toglie niente a chi non ha bisogno.",
+"Davanti al computer|Una riga di lavoro, una sigaretta.|La sigaretta non scrive, non calcola, non risponde. Spezza il lavoro in pezzi, e un timer lo fa gratis.|Il cursore lampeggia anche senza il fumo.",
+"“Tanto aumenta tutto”|Tanto aumenta tutto, che differenza fa.|Aumenta tutto, ma questo è l’unico aumento che puoi evitare del tutto. Il resto lo paghi comunque.|Il rincaro è l’unico a cui puoi dire di no.",
+"Gli amici che non fumano|“Gli altri sono fortunati, loro non hanno questo problema.”|Non è fortuna: non si sono mai fatti vendere il bluff. Non hanno niente di speciale, a parte la tasca libera.|L’unica fortuna è non aver comprato.",
+"Sai già come va a finire|“So già che ricasco.”|Ti racconti il finale prima di cominciare, e poi lo recitano benissimo. Un finale che non hai scritto lo scegli tu.|Nessun copione, nessun finale.",
+"Due ore di film|Al cinema non si può, e ci arrivo con l’ansia.|Ci arrivi senza, ne esci uguale, e nel mezzo non succede niente. Le due ore passano benissimo.|Due ore buone, e nessuno ha sentito la mancanza.",
+"Il posacenere|Il posacenere pieno: lo svuoti e si riempie.|Ogni mattina lo svuoti e ogni sera è pieno: un lavoro di pulizie che hai assunto tu. Senza, la casa è più pulita.|Il posacenere non è un arredo, è un indizio.",
+"Il fumatore felice|Nessuno si accende la prima pensando “che bella vita”.|La accendi per far finire il fastidio, non per cominciare qualcosa. Nessuno è stato felice grazie a un pacchetto.|Cerca un fumatore soddisfatto: non lo trovi.",
+"“Finisco il pacchetto”|Finisco questo pacchetto e poi basta.|Finire il pacchetto è solo un modo di arrivare al prossimo. L’ultimo pacchetto è quello che ne ha sempre un altro dietro.|L’ultimo pacchetto non è mai l’ultimo.",
+"Il telefono in mano|Scorri il telefono e accendi, senza pensarci.|Due gesti, una mano sola. Non lo scegli: lo fai in automatico. Un automatismo non è una voglia, è un riflesso.|Il pilota automatico non ha mai voluto niente.",
+"Quando va tutto bene|Va tutto bene, e una ci sta.|Se va tutto bene non serve niente, nemmeno un premio. La sigaretta si imbuca anche nei giorni belli, perché la scusa è sempre pronta.|Lei ha una scusa per ogni giorno.",
+"La malinconia|Giornata storta, un po’ giù: accendi.|La giornata non migliora con il fuoco. Resta storta, con in più il pacchetto in mano. Passa da sola, e passa meglio senza.|Il grigio si schiarisce da solo.",
+"Il silenzio|C’è silenzio, e non sai che fare.|Quel silenzio non va riempito. Fumare non è una conversazione, è una distrazione col fuoco.|Il silenzio è gratis, e non scotta.",
+"L’emozione|Sei agitato per quello che ti aspetta.|L’agitazione è tua, non è la nicotina a tenerla lontana. Respira lento: il battito si abbassa uguale.|L’emozione è tua, e non ha bisogno di fuoco.",
+"L’attesa di qualcuno|Aspetti un amico fuori e ti serve un’occupazione.|Un amico in ritardo non è un buon motivo per accenderne una. Guardati intorno: la strada ha sempre qualcosa da mostrarti.|Gli amici arrivano, le dosi restano.",
+"Se gli altri fumano|Sono tutti fuori a fumare e io resto dentro da solo.|Sei dentro con la tua giornata, loro fuori con la loro dose. Rientrano, e la conversazione riparte da dove l’hai lasciata.|Non ti perdi niente: parlano di quanto è freddo.",
+"Ognuno ha il suo vizio|Ognuno ha il suo vizio, questo è il mio.|Un vizio è qualcosa che scegli. Questo ti sceglie ogni mezz’ora, e non ti lascia decidere il quando.|Un vizio con gli orari è un impiego.",
+"“Mio nonno ha sempre fumato”|Mio nonno ha fumato una vita e stava benissimo.|Il nonno non scelse: all’epoca lo vendevano ovunque come un modo di stare al mondo. Tu, il bluff, puoi vederlo.|Il nonno non aveva questo mazzo di carte.",
+"La riunione lunga|Riunione infinita, e già pensi alla pausa.|Pensi alla sigaretta e ti perdi la riunione: due ore di attesa per cinque minuti di dose.|Ti perdi la riunione e ti prendi l’ansia.",
+"La domenica pomeriggio|Domenica pomeriggio: niente da fare, e una ci sta.|Un pomeriggio libero è l’unica cosa che non ha bisogno di niente. La sigaretta ci si infila come un vicino che bussa.|Una domenica non va riempita, va vissuta.",
+"Alla cassa|Alla cassa aggiungi un pacchetto, come il pane.|Lo metti nel carrello come una cosa normale, accanto al latte. Non è latte: è la dose di domani, che paghi oggi.|Sul nastro, l’unica cosa che non nutre.",
+"Il test|Ne fumo una per vedere se mi fa ancora effetto.|Fumi per verificare che non ti serva: come bere per verificare di avere sete. Il test l’hai già fatto mille volte.|L’esito è sempre lo stesso: ne vuoi un’altra.",
+"“Sarò meno simpatico”|Senza sigaretta sarò più noioso.|La simpatia è tua, non è mai stata nel pacchetto. Gli altri ridono alle tue battute, non al tuo fumo.|Non si è mai riso per una sigaretta.",
+"Pro e contro|Facciamo l’elenco dei pro e dei contro.|Il pro è uno solo, ripetuto: ti toglie il fastidio che ti ha dato lei. Il resto sono contro.|Un elenco corto, con un solo punto.",
+"Il tempo che ti prende|Cinque minuti, e sono fuori a fumare.|Cinque minuti per volta, più il tragitto, più il ritorno: la giornata ha buchi regolari scavati da una dose. Il tempo che recuperi è tuo.|Il tempo libero costa meno del pacchetto.",
+"Il traffico|Traffico fermo, e fumo per non pensarci.|Fermo in coda non vai più veloce con una sigaretta. La coda si scioglie quando si scioglie, con o senza.|Il semaforo non guarda il pacchetto.",
+"A casa dei suoi|A casa dei miei torno ragazzo, e accendo.|Tornano le vecchie abitudini senza che tu le abbia scelte. Il ragazzo che eri non decideva: adesso decidi tu.|Cambi stanza, non scelta.",
+"Col cane|Porto fuori il cane e accendo.|Il cane vuole camminare, non vuole il fumo. Il giro passa uguale, e il cane è il più contento.|Il cane ha un’opinione, e non è a favore.",
+"Il gruppo fuori dall’ufficio|Fuori dall’ufficio c’è il gruppo delle sigarette.|Il gruppo si ritrova per la pausa, non per la sigaretta: chiacchieri e prendi aria. Puoi raggiungerli con le mani in tasca, e nessuno ti manda via.|Alla pausa ti chiedono della vita, non dell’accendino.",
+"“Adesso che sono bravo”|Ormai sono bravo, una me la posso concedere.|Il premio per essere bravo sarebbe tornare dove eri. È l’esca della prima scheda, travestita da regalo meritato.|Una medaglia che si vince tornando al via.",
+"“Se ne accendo una ho perso”|Ne ho accesa una: è tutto da rifare.|Una sigaretta non cancella quello che hai capito. Il bluff che hai visto resta visto, e il resto del giro è ancora tuo.|Inciampare non cancella la strada fatta.",
+"Per sempre|Non fumare mai più, per sempre: è troppo.|Nessuno ti chiede il per sempre: c’è solo il momento in cui la voglia arriva, e passa. Il per sempre è un’altra esca, di quelle che fanno paura.|Il per sempre si vive un minuto alla volta.",
+"Cosa dico agli altri|Cosa dico agli altri quando rifiuto?|Dici “no, grazie” e nessuno chiede il perché. Sono tutti troppo occupati con la propria sigaretta.|Nessuno ti farà un esame.",
+"Il pacchetto dimenticato|Trovi un pacchetto dimenticato in una giacca.|Tre sigarette, tre dosi senza storia. Non è un tesoro: è un conto aperto. Buttarlo non ti toglie niente.|Quello che butti non ti manca.",
+"La voglia dura poco|Ti prende all’improvviso, e sembra non passare mai.|Una voglia dura pochi minuti. Se le dai da mangiare, si ripresenta; se non lo fai, si spegne da sola e non lascia niente.|Più corta di una canzone alla radio.",
+"Tutto qui|Tutto qui? Doveva esserci qualcosa di più.|Non c’era niente di più: solo un meccanismo semplice, venduto come un mistero. Chi lo ha capito non ha bisogno d’altro.|Dietro il sipario non c’era nessun mago.",
+"Il jolly|Hai pescato il jolly.|Le altre carte smontano il bluff. Questa dice chi lo giocava: tu, contro te stesso, con un mazzo truccato. Adesso hai visto le carte.|A poker non si vince bluffando da soli."
 ].map(function(r){var a=r.split("|");return{t:a[0],g:a[1],s:a[2],c:a[3]}});
 
 var BTN=["Ci risiamo","Rieccola","Sto per accenderla","Parte il solito film","Adesso proprio","Ecco il bluff"];
 function R(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function Wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function $(i){return document.getElementById(i)}
+var JK=C.length-1,fav=R("fav",[]),found=R("jk",false),order=[],cur=0,seq=false,mode="all";
 
 var ap=R("ap",0)+1;Wr("ap",ap);
 $("bt").textContent=ap<=3?"Voglio fumare":BTN[Math.floor(Math.random()*BTN.length)];
 
 function draw(){
-  var d=R("deck",[]);
-  if(!d.length){d=C.map(function(_,i){return i});for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=d[i];d[i]=d[j];d[j]=x}}
-  var k=d.pop();Wr("deck",d);return k;
+  if(Math.random()<1/15)return JK;
+  var d=R("deck2",[]).filter(function(i){return i<JK});
+  if(!d.length){d=[];for(var i=0;i<JK;i++)d.push(i);for(var k=d.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=d[k];d[k]=d[j];d[j]=x}}
+  var r=d.pop();Wr("deck2",d);return r;
 }
-
-var cur=0,seq=false;
-function go(n){["home","sc","el"].forEach(function(v){$(v).hidden=v!==n});stop()}
+function go(n){["home","sc","el"].forEach(function(v){$(v).hidden=v!==n})}
 function show(i){
-  cur=i;var c=C[i];
-  $("n").textContent=seq?(i+1)+" / "+C.length:"";
-  $("ti").textContent=c.t;$("ga").textContent=c.g;$("sm").textContent=c.s;$("ch").textContent=c.c;
+  cur=i;var c=C[i],jk=i===JK;
+  if(jk&&!found){found=true;Wr("jk",true)}
+  $("n").textContent=seq&&order.indexOf(i)>=0?(order.indexOf(i)+1)+" / "+order.length:"";
+  $("ti").textContent=jk?"Il jolly":c.t;$("ga").textContent=c.g;$("sm").textContent=c.s;$("ch").textContent=c.c;
+  $("jm").hidden=!jk;
+  $("sv").classList.toggle("on",fav.indexOf(i)>=0);
   go("sc");
 }
-var talking=false;
-function stop(){try{speechSynthesis.cancel()}catch(e){}talking=false}
-function speak(){
-  if(talking){stop();return}
-  try{
-    var c=C[cur],u=new SpeechSynthesisUtterance(c.g+" "+c.s+" "+c.c);
-    u.lang="it-IT";u.onend=function(){talking=false};
-    talking=true;speechSynthesis.speak(u);
-  }catch(e){talking=false}
+function items(){
+  if(mode==="fav")return fav.slice().sort(function(a,b){return a-b});
+  var a=[];for(var i=0;i<JK;i++)a.push(i);if(found)a.push(JK);return a;
 }
-
+function openList(m){
+  mode=m;$("ta").classList.toggle("on",m==="all");$("tf").classList.toggle("on",m==="fav");
+  var L=$("ls");L.innerHTML="";var it=items();
+  if(!it.length){var p=document.createElement("p");p.className="vuoto";p.textContent="Ancora nessun preferito. Tocca la stella su una scheda per salvarla qui.";L.appendChild(p)}
+  it.forEach(function(i){
+    var b=document.createElement("button"),s=document.createElement("span");
+    s.textContent=i===JK?"J":i+1;b.appendChild(s);b.appendChild(document.createTextNode(i===JK?"Il jolly":C[i].t));
+    b.onclick=function(){seq=true;order=it;show(i)};L.appendChild(b);
+  });
+  go("el");
+}
 $("bt").onclick=function(){seq=false;show(draw())};
-$("lk").onclick=function(){go("el")};
+$("lk").onclick=function(){openList("all")};
+$("lf").onclick=function(){openList("fav")};
+$("ta").onclick=function(){openList("all")};
+$("tf").onclick=function(){openList("fav")};
 $("bk").onclick=function(){go("home")};
 $("cl").onclick=function(){go("home")};
-$("vo").onclick=speak;
-$("an").onclick=function(){if(seq){show((cur+1)%C.length)}else{show(draw())}};
-
-var L=$("ls");
-C.forEach(function(c,i){
-  var b=document.createElement("button");
-  var s=document.createElement("span");s.textContent=i+1;
-  b.appendChild(s);b.appendChild(document.createTextNode(c.t));
-  b.onclick=function(){seq=true;show(i)};
-  L.appendChild(b);
-});
+$("fv").onclick=function(){
+  var k=fav.indexOf(cur);if(k>=0)fav.splice(k,1);else fav.push(cur);
+  Wr("fav",fav);$("sv").classList.toggle("on",fav.indexOf(cur)>=0);
+};
+$("an").onclick=function(){
+  if(seq&&order.length){var k=order.indexOf(cur);show(order[(k+1)%order.length])}
+  else{seq=false;show(draw())}
+};
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 </script>
 </body>
