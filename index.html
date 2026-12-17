@@ -45,14 +45,71 @@ h1{font-size:20px;margin:0}
 .ttl{text-align:center;padding-top:8px}
 .ttl b{display:block;font-size:34px;letter-spacing:1px}
 .ttl span{color:var(--mu);font-size:16px}
+[hidden]{display:none!important}
+.tm span{display:inline-block;width:52px;text-align:left}
+.nv{display:flex;align-items:center;gap:12px;height:72px;padding:0 12px 0 16px;margin-bottom:6px;border:2px solid var(--oc);border-radius:14px;background:var(--oc);color:#2C2C2A}
+.nv span{flex:1;min-width:0}
+.nv b{display:block;font-size:17px}
+.nv i{display:block;font-style:normal;font-size:14px;color:#3d3420;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv button{height:48px;width:112px;border-radius:12px;background:#EDE9E1;color:#2C2C2A;font-weight:bold;font-size:17px;flex:none}
+body.scuro{background:#000}
+.cpv,.cmv{background:#000;color:#fff;font-size:18px}
+.cmv{align-items:center;justify-content:center}
+.cp-top{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.cp-top h1{font-size:21px;color:#fff}
+.cp-ic{width:56px;height:56px;color:#fff;display:flex;align-items:center;justify-content:center;margin-left:-12px}
+.cp-ic .ic{width:28px;height:28px}
+.cp-sc{flex:1;overflow-y:auto;padding-bottom:24px}
+.cpv h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#E0B04A;margin:22px 0 8px}
+.cp-box{background:#141414;border:1px solid #333;border-radius:16px;padding:6px 14px}
+.cp-r{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:10px}
+.cp-sep{border-top:1px solid #333}
+.cp-l{font-size:19px;flex:1}
+.cp-l2{font-size:18px;color:#e6e6e6;flex:1}
+.cp-pr{color:#e6e6e6;font-size:17px;margin:0 0 10px;height:24px;line-height:24px;white-space:nowrap;overflow:hidden}
+.sw{width:76px;height:44px;border-radius:22px;background:#444;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:#fff}
+.sw[aria-checked="true"]{background:#34a847}
+.sw[aria-checked="true"]::after{left:36px}
+.st{display:flex;align-items:center;gap:6px;flex:none}
+.st button{width:52px;height:52px;border-radius:12px;border:2px solid #E0B04A;color:#fff;font-size:28px;line-height:1}
+.st output{width:84px;text-align:center;font-weight:bold;font-size:19px}
+.cpv input[type=time],.cpv input[type=date]{font:bold 20px Georgia,serif;color:#fff;background:#000;border:2px solid #E0B04A;border-radius:12px;height:52px;width:170px;padding:0 10px;color-scheme:dark}
+.seg{display:flex;gap:8px;padding:10px 0}
+.seg button{flex:1;height:60px;border-radius:14px;border:2px solid #E0B04A;font-size:18px;font-weight:bold;color:#fff}
+.seg button.on{background:#E0B04A;color:#0b0b0b}
+.cp-av{background:#2a1f00;border:2px solid #FFB020;border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.cp-av p{margin:0 0 10px;font-size:17px;color:#fff}
+.cp-av button,.pm button,.cp-az{height:52px;border-radius:12px;background:#E0B04A;color:#0b0b0b;font-weight:bold;font-size:17px;padding:0 16px}
+.pm{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:10px;border-top:1px solid #333}
+.pm:first-child{border-top:0}
+.pm span{flex:1;font-size:17px}
+.pm i{display:block;font-style:normal;font-size:15px;margin-top:2px}
+.pm i.ok{color:#34a847}.pm i.ko{color:#FFB020}
+.pm b.ok{color:#34a847;font-size:17px;width:120px;text-align:center}
+.pm button{width:120px;padding:0}
+.eu{display:flex;align-items:center;gap:8px;flex:none}
+.eu input{font:bold 20px Georgia,serif;color:#fff;background:#000;border:2px solid #E0B04A;border-radius:12px;height:52px;width:110px;padding:0 10px;text-align:right}
+.eu b{font-size:20px}
+.cp-fa{display:block;font-style:normal;font-size:14px;color:#cfcfcf}
+.cp-tg{height:48px;padding:0 16px;border-radius:12px;border:2px solid #E0B04A;color:#fff;font-size:16px}
+.cp-no{color:#cfcfcf;font-size:15px;margin:8px 4px 0}
+.lg{height:64px;border-bottom:1px solid #333;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.lg b{font-size:16px;color:#E0B04A;white-space:nowrap}
+.lg span{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-v{color:#cfcfcf;padding:18px 0;font-size:17px}
+.cp-az{width:100%;margin:12px 0 8px}
+.cp-fi{text-align:center;color:#9a9a9a;font-size:14px;margin:26px 0 0}
 </style>
 </head>
 <body>
 
 <section class="v" id="home">
+<div class="nv" id="nv" hidden><span><b>Nuova versione</b><i id="nvT">Pronta da scaricare</i></span><button id="nvB">Scarica</button></div>
 <div class="ttl"><b>Bluff</b><span>101 riflessioni + 1 jolly</span></div>
 <button class="big" id="bt"></button>
 <div class="row"><button class="lnk" id="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></svg>Le riflessioni</button><button class="lnk" id="lf"><svg class="ic star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>Preferiti</button></div>
+<div class="row" id="rcp"><button class="lnk" id="lc" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Comparse a sorpresa</button><button class="lnk tm" id="tm" aria-label="Tema"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="tmI" d=""/></svg><span id="tmT"></span></button></div>
 </section>
 
 <section class="v" id="sc" hidden>
@@ -66,6 +123,65 @@ h1{font-size:20px;margin:0}
 <div class="tabs"><button id="ta">Tutte</button><button id="tf">Preferiti</button></div>
 <div class="list" id="ls"></div>
 </section>
+
+<section class="v cpv" id="cp" hidden>
+<div class="cp-top"><button id="cbk" class="cp-ic" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Comparse a sorpresa</h1><span style="width:56px"></span></div>
+<div class="cp-sc">
+<div class="cp-av" id="avS" hidden><p>Manca «Mostra sopra le altre app». Senza, arriva solo una notifica.</p><button data-apri="sopra">Sistema ora</button></div>
+<div class="cp-av" id="avB" hidden><p>Il risparmio batteria può fermare le comparse.</p><button data-apri="batteria">Sistema ora</button></div>
+<div class="cp-box"><div class="cp-r"><span class="cp-l"><b>Comparse attive</b></span><button class="sw" id="kOn" role="switch"></button></div>
+<p class="cp-pr" id="pros"></p></div>
+
+<h2>Quando</h2>
+<div class="cp-box">
+<div class="cp-r"><span class="cp-l">A intervalli casuali</span><button class="sw" id="kIv" role="switch"></button></div>
+<div id="bIv">
+<div class="cp-r"><span class="cp-l2">Ogni minimo</span><span class="st"><button data-st="minMin" data-d="-1">–</button><output id="vMin"></output><button data-st="minMin" data-d="1">+</button></span></div>
+<div class="cp-r"><span class="cp-l2">Ogni massimo</span><span class="st"><button data-st="maxMin" data-d="-1">–</button><output id="vMax"></output><button data-st="maxMin" data-d="1">+</button></span></div>
+</div>
+<div class="cp-r cp-sep"><span class="cp-l">In una fascia oraria</span><button class="sw" id="kFa" role="switch"></button></div>
+<div id="bFa">
+<div class="cp-r"><span class="cp-l2">Dalle</span><input type="time" id="tDa"></div>
+<div class="cp-r"><span class="cp-l2">Alle</span><input type="time" id="tA"></div>
+<div class="cp-r"><span class="cp-l2">Volte al giorno</span><span class="st"><button data-st="volte" data-d="-1">–</button><output id="vVo"></output><button data-st="volte" data-d="1">+</button></span></div>
+</div>
+<div id="bMx" class="cp-r cp-sep"><span class="cp-l2">Massimo al giorno</span><span class="st"><button data-st="maxGiorno" data-d="-1">–</button><output id="vMx"></output><button data-st="maxGiorno" data-d="1">+</button></span></div>
+</div>
+
+<h2>Come</h2>
+<div class="cp-box">
+<div class="seg"><button id="mR">Riquadro</button><button id="mC">App completa</button></div>
+<div class="cp-r cp-sep"><span class="cp-l">Solo a schermo acceso e sbloccato</span><button class="sw" id="kSc" role="switch"></button></div>
+</div>
+
+<h2>Salvadanaio</h2>
+<div class="cp-box">
+<div class="cp-r"><span class="cp-l">Usa i miei numeri</span><button class="sw" id="kSd" role="switch"></button></div>
+<p class="cp-pr" id="sdM"></p>
+<div id="bSd">
+<div class="cp-r cp-sep"><span class="cp-l2">Spendevo al giorno</span><span class="eu"><input id="iSp" inputmode="decimal" autocomplete="off"><b>€</b></span></div>
+<div class="cp-r"><span class="cp-l2">Giorno di partenza<i class="cp-fa">Facoltativo</i></span><input type="date" id="iSm"></div>
+<div class="cp-r" id="rSmT"><span class="cp-l2"></span><button class="cp-tg" id="bSmT">Togli la data</button></div>
+</div>
+</div>
+
+<h2>Prova</h2>
+<div class="cp-box">
+<div class="seg"><button id="pR">Prova riquadro</button><button id="pC">Prova app completa</button></div>
+<p class="cp-pr" id="pMsg">Parte dopo 10 secondi. Esci pure dall'app.</p>
+</div>
+
+<h2>Permessi</h2>
+<div class="cp-box" id="perm"></div>
+<p class="cp-no">Su alcuni telefoni serve anche attivare l'avvio automatico di Bluff, nelle impostazioni dell'app.</p>
+
+<h2>Registro</h2>
+<div class="cp-box"><div id="log"></div><button class="cp-az" id="az">Azzera registro</button></div>
+<p class="cp-fi">Made by Max · trovareparti@gmail.com</p>
+</div>
+</section>
+
+<section class="v cmv" id="cm" hidden><div id="cmb"></div></section>
 
 <script>
 var C=[
@@ -188,7 +304,7 @@ function draw(){
   if(!d.length){d=[];for(var i=0;i<JK;i++)d.push(i);for(var k=d.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=d[k];d[k]=d[j];d[j]=x}}
   var r=d.pop();Wr("deck2",d);return r;
 }
-function go(n){["home","sc","el"].forEach(function(v){$(v).hidden=v!==n})}
+function go(n){["home","sc","el","cp","cm"].forEach(function(v){$(v).hidden=v!==n});document.body.classList.toggle("scuro",n==="cp"||n==="cm")}
 function show(i){
   cur=i;var c=C[i],jk=i===JK;
   if(jk&&!found){found=true;Wr("jk",true)}
@@ -228,7 +344,165 @@ $("an").onclick=function(){
   if(seq&&order.length){var k=order.indexOf(cur);show(order[(k+1)%order.length])}
   else{seq=false;show(draw())}
 };
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+if(!window.cordova&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+
+/* ---------- Comparse a sorpresa (solo nell'app Android) ---------- */
+var CP=null,ST=null,dove="home";
+var MINUTI=[10,15,20,25,30,40,45,50,60,75,90,105,120,150,180,210,240,300,360,420,480];
+function fmtMin(m){if(m<60)return m+" min";var h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+(r<10?"0":"")+r:"")}
+function hhmm(m){return (m<600?"0":"")+Math.floor(m/60)+":"+(m%60<10?"0":"")+m%60}
+function daOra(v){var p=(v||"").split(":");var m=parseInt(p[0],10)*60+parseInt(p[1],10);return isNaN(m)?null:m}
+var GG=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
+function quando(t){
+  var d=new Date(t),o=new Date(),dom=new Date();dom.setDate(o.getDate()+1);
+  var h=(d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes();
+  if(d.toDateString()===o.toDateString())return "Oggi "+h;
+  if(d.toDateString()===dom.toDateString())return "Domani "+h;
+  return GG[d.getDay()]+" "+(d.getDate()<10?"0":"")+d.getDate()+"/"+(d.getMonth()<9?"0":"")+(d.getMonth()+1)+" "+h;
+}
+function sw(id,v){$(id).setAttribute("aria-checked",v?"true":"false")}
+
+function disegna(){
+  if(!ST)return;var c=ST.cfg,p=ST.perm;CP=c;
+  sw("kOn",c.on);sw("kIv",c.intervallo);sw("kFa",c.fascia);sw("kSc",c.schermo);
+  $("bIv").hidden=!c.intervallo;$("bFa").hidden=!c.fascia;$("bMx").hidden=c.fascia;
+  $("vMin").textContent=fmtMin(c.minMin);$("vMax").textContent=fmtMin(c.maxMin);
+  $("vVo").textContent=c.volte;$("vMx").textContent=c.maxGiorno;
+  if(document.activeElement!==$("tDa"))$("tDa").value=hhmm(c.da);
+  if(document.activeElement!==$("tA"))$("tA").value=hhmm(c.a);
+  $("mR").classList.toggle("on",c.modo!=="completa");$("mC").classList.toggle("on",c.modo==="completa");
+  sw("kSd",c.salvadanaio);$("bSd").hidden=!c.salvadanaio;
+  if(document.activeElement!==$("iSp"))$("iSp").value=(c.spesa/100).toFixed(2).replace(".",",");
+  if(document.activeElement!==$("iSm"))$("iSm").value=c.smesso||"";
+  $("rSmT").hidden=!c.smesso;
+  $("sdM").textContent=!c.salvadanaio?"Ora uso la media: 6,30 € al giorno.":
+    (c.smesso?(ST.finora>=100?"Finora: "+euro(Math.floor(ST.finora/100)):"Finora: 0 €"):"Metti il giorno per vedere quanto hai da parte.");
+  $("pros").textContent=c.on?(ST.prossima?"Prossima: "+quando(ST.prossima):"Prossima: in calcolo"):"Spente";
+  $("avS").hidden=!(c.on&&!p.sopra);$("avB").hidden=!(c.on&&p.sopra&&!p.batteria);
+  var P=[["sopra","Mostra sopra le altre app","Necessario per farla comparire"],
+         ["batteria","Nessun limite di batteria","Consigliato, così il timer non si ferma"],
+         ["notifiche","Notifiche","Riserva, se il riquadro non può aprirsi"]];
+  if(!p.precise)P.push(["precise","Sveglie precise","Per gli orari esatti"]);
+  var B=$("perm");B.innerHTML="";
+  P.forEach(function(x){
+    var r=document.createElement("div");r.className="pm";
+    var s=document.createElement("span");s.textContent=x[1];
+    var i=document.createElement("i");i.className=p[x[0]]?"ok":"ko";i.textContent=p[x[0]]?"Attivo":x[2];s.appendChild(i);r.appendChild(s);
+    if(p[x[0]]){var b=document.createElement("b");b.className="ok";b.textContent="✓";r.appendChild(b)}
+    else{var k=document.createElement("button");k.textContent="Attiva";k.setAttribute("data-apri",x[0]);r.appendChild(k)}
+    B.appendChild(r);
+  });
+  var L=$("log");L.innerHTML="";
+  if(!ST.log.length){var v=document.createElement("p");v.className="lg-v";v.textContent="Ancora niente.";L.appendChild(v)}
+  ST.log.forEach(function(e){
+    var r=document.createElement("div");r.className="lg";
+    var b=document.createElement("b");b.textContent=quando(e.t)+" · "+e.modo;
+    var s=document.createElement("span");s.textContent=e.esito;
+    r.appendChild(b);r.appendChild(s);L.appendChild(r);
+  });
+}
+function euro(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"}
+function aggiorna(){if(window.BluffComparse)BluffComparse.leggi(function(s){ST=s;disegna()},function(){})}
+function salva(){if(!CP)return;BluffComparse.salva(function(s){ST=s;disegna()},function(){},CP)}
+function cambia(k,v){CP[k]=v;ST.cfg=CP;disegna();salva()}
+
+function apriComparse(){go("cp");dove="cp";aggiorna()}
+function mostraComparsa(d){
+  dove="cm";go("cm");
+  var fatto=false;
+  function chiudi(e){if(!fatto){fatto=true;BluffComparse.esito(null,null,d.id,e)}dove="home";go("home")}
+  BluffCheck.monta($("cmb"),{testo:d.testo,prova:d.prova,etApri:"Le riflessioni"},{
+    esito:function(e){BluffComparse.esito(null,null,d.id,e)},
+    chiudi:chiudi,
+    apri:function(){fatto=true;BluffComparse.esito(null,null,d.id,"Aperta l'app");dove="home";go("home")}
+  });
+  mostraComparsa.chiudi=function(){chiudi("Chiusa")};
+}
+
+document.addEventListener("deviceready",function(){
+  if(!window.BluffComparse)return;
+  $("lc").hidden=false;
+  $("lc").onclick=apriComparse;
+  $("cbk").onclick=function(){dove="home";go("home")};
+  $("kOn").onclick=function(){cambia("on",!CP.on)};
+  $("kIv").onclick=function(){var v=!CP.intervallo;if(!v&&!CP.fascia)return;cambia("intervallo",v)};
+  $("kFa").onclick=function(){var v=!CP.fascia;if(!v&&!CP.intervallo)return;cambia("fascia",v)};
+  $("kSc").onclick=function(){cambia("schermo",!CP.schermo)};
+  $("mR").onclick=function(){cambia("modo","riquadro")};
+  $("kSd").onclick=function(){cambia("salvadanaio",!CP.salvadanaio)};
+  $("iSp").onchange=function(){var v=parseFloat(String(this.value).replace(",","."));if(isNaN(v))v=CP.spesa/100;v=Math.max(0.5,Math.min(50,v));cambia("spesa",Math.round(v*100))};
+  $("iSm").onchange=function(){var v=this.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&new Date(v)<=new Date())cambia("smesso",v);else{this.value=CP.smesso||""}};
+  $("bSmT").onclick=function(){cambia("smesso","")};
+  $("mC").onclick=function(){cambia("modo","completa")};
+  $("tDa").onchange=function(){var m=daOra(this.value);if(m!=null)cambia("da",m)};
+  $("tA").onchange=function(){var m=daOra(this.value);if(m!=null)cambia("a",m)};
+  document.querySelectorAll("[data-st]").forEach(function(b){b.onclick=function(){
+    var k=b.getAttribute("data-st"),d=parseInt(b.getAttribute("data-d"),10),v=CP[k];
+    if(k==="minMin"||k==="maxMin"){
+      var i=MINUTI.indexOf(v);if(i<0){i=0;while(i<MINUTI.length-1&&MINUTI[i]<v)i++}
+      i=Math.max(0,Math.min(MINUTI.length-1,i+d));v=MINUTI[i];
+      if(k==="minMin"&&v>CP.maxMin)CP.maxMin=v;
+      if(k==="maxMin"&&v<CP.minMin)CP.minMin=v;
+    }else v=Math.max(1,Math.min(20,v+d));
+    cambia(k,v);
+  }});
+  $("cp").addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest("[data-apri]"):null;
+    if(t)BluffComparse.apri(function(){aggiorna()},function(){},t.getAttribute("data-apri"));
+  });
+  function prova(m){BluffComparse.prova(function(){$("pMsg").textContent="Arriva tra 10 secondi. Esci pure dall'app."},function(){},m)}
+  $("pR").onclick=function(){prova("riquadro")};
+  $("pC").onclick=function(){prova("completa")};
+  $("az").onclick=function(){if(confirm("Azzerare il registro?"))BluffComparse.azzera(function(s){ST=s;disegna()},function(){})};
+  BluffComparse.ascolta(function(d){if(d&&d.id)mostraComparsa(d)});
+  document.addEventListener("resume",function(){if(dove==="cp")aggiorna()});
+  aggiorna();
+},false);
+
+/* Avviso «Nuova versione»: chiede al sito qual è l'ultima build */
+window.BLUFF_BUILD=0;
+var SITO="https://turnup.trovareparti.workers.dev/api/bluff/";
+function controllaVersione(){
+  if(!window.BLUFF_BUILD||!window.fetch)return;
+  fetch(SITO+"versione",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.build>window.BLUFF_BUILD){$("nvT").textContent="Versione "+d.build+" · ora hai la "+window.BLUFF_BUILD;$("nv").hidden=false}
+  }).catch(function(){});
+}
+$("nvB").onclick=function(){
+  var u=SITO+"apk";
+  if(window.cordova&&cordova.InAppBrowser)cordova.InAppBrowser.open(u,"_system");else window.open(u,"_blank");
+};
+document.addEventListener("deviceready",function(){controllaVersione();document.addEventListener("resume",controllaVersione)},false);
+
+/* Tema: Auto (segue il telefono), Notte, Giorno */
+var TEMI=["auto","notte","giorno"],ICO={
+  auto:"M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18",
+  notte:"M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z",
+  giorno:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"},
+  NOMI={auto:"Auto",notte:"Notte",giorno:"Giorno"};
+var MQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function temaOra(){var t=R("tema","auto");return TEMI.indexOf(t)<0?"auto":t}
+function applicaTema(){
+  var t=temaOra(),el=document.documentElement;
+  if(t==="notte")el.setAttribute("data-theme","dark");else if(t==="giorno")el.setAttribute("data-theme","light");else el.removeAttribute("data-theme");
+  $("tmI").setAttribute("d",ICO[t]);$("tmT").textContent=NOMI[t];
+  var scuro=t==="notte"||(t==="auto"&&MQ&&MQ.matches);
+  var col=scuro?"#232220":"#EDE9E1";
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",col);
+  if(window.BluffComparse&&BluffComparse.barre)BluffComparse.barre(null,null,col);
+}
+$("tm").onclick=function(){Wr("tema",TEMI[(TEMI.indexOf(temaOra())+1)%3]);applicaTema()};
+if(MQ&&MQ.addEventListener)MQ.addEventListener("change",applicaTema);
+applicaTema();
+document.addEventListener("deviceready",applicaTema,false);
+
+/* Tasto indietro di Android: torna alla pagina precedente */
+document.addEventListener("backbutton",function(){
+  if(!$("cm").hidden){if(mostraComparsa.chiudi)mostraComparsa.chiudi();return}
+  if(!$("home").hidden){if(navigator.app&&navigator.app.exitApp)navigator.app.exitApp();return}
+  if(!$("sc").hidden&&seq){go("el");return}
+  dove="home";go("home");
+},false);
 </script>
 </body>
 </html>
