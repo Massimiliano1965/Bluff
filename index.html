@@ -300,8 +300,8 @@ function $(i){return document.getElementById(i)}
 var JK=C.length-1,fav=R("fav",[]),found=R("jk",false),order=[],cur=0,seq=false,mode="all";
 
 var ap=R("ap",0)+1;Wr("ap",ap);
-var JK=ap<=3?["Vuoi fumare?!",4]:BTN[Math.floor(Math.random()*BTN.length)];
-$("btT").textContent=JK[0];$("btI").src="joker-"+JK[1]+".webp";
+var FACCIA=ap<=3?["Vuoi fumare?!",4]:BTN[Math.floor(Math.random()*BTN.length)];
+$("btT").textContent=FACCIA[0];$("btI").src="joker-"+FACCIA[1]+".webp";
 
 function draw(){
   if(Math.random()<1/15)return JK;
