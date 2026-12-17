@@ -29,8 +29,15 @@ button:focus-visible{outline:2px solid var(--oc);outline-offset:3px}
 .t{color:var(--mu);font-size:14px;margin:0 0 14px}
 .g{font-size:26px;line-height:1.25;font-weight:bold;margin:0 0 18px}
 .s{font-size:19px;line-height:1.5;margin:0 0 18px}
-.firma{display:flex;justify-content:flex-end;margin-top:14px}
-.firma img{width:64px;height:72px;object-fit:contain;transform:rotate(-6deg)}
+#fv{display:flex;flex-direction:column;align-items:center;width:96px;gap:2px;margin-right:-10px}
+#sv{position:relative;display:block;width:52px;height:58px}
+#sv img{width:52px;height:58px;object-fit:contain;filter:grayscale(1);opacity:.45}
+#sv.on img{filter:none;opacity:1}
+#sv .bd{position:absolute;right:-6px;bottom:-2px;width:24px;height:24px;fill:#E0B04A;stroke:#2C2C2A;stroke-width:1.5;display:none}
+#sv.on .bd{display:block}
+.fvL{font-size:13px;color:var(--mu);height:16px;line-height:16px;white-space:nowrap}
+.fvL .si{display:none;color:var(--tx);font-weight:bold}
+#sv.on~.fvL .si{display:inline}#sv.on~.fvL .no{display:none}
 .c{font-size:19px;line-height:1.4;font-style:italic;color:var(--mu);margin:0}
 .act{display:flex;gap:10px}
 .act button{flex:1;padding:16px 0;border-radius:10px;font-size:18px}
@@ -118,8 +125,8 @@ body.scuro{background:#000}
 </section>
 
 <section class="v" id="sc" hidden>
-<div class="top"><span id="n"></span><button id="fv" aria-label="Preferito"><svg class="ic star" id="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg></button></div>
-<div class="card"><img class="jimg" id="jm" src="icon-192.png" alt="" hidden><p class="t" id="ti"></p><p class="g" id="ga"></p><p class="s" id="sm"></p><p class="c" id="ch"></p><div class="firma"><img src="joker-firma.webp" alt=""></div></div>
+<div class="top"><span id="n"></span><button id="fv" aria-label="Preferito"><span id="sv"><img src="joker-firma.webp" alt=""><svg class="bd" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg></span><span class="fvL"><span class="no">Salva</span><span class="si">Preferito</span></span></button></div>
+<div class="card"><img class="jimg" id="jm" src="icon-192.png" alt="" hidden><p class="t" id="ti"></p><p class="g" id="ga"></p><p class="s" id="sm"></p><p class="c" id="ch"></p></div>
 <div class="act"><button class="p" id="an">Ancora</button><button class="o" id="cl">Chiudi</button></div>
 </section>
 
