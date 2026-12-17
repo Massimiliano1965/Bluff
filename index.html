@@ -18,6 +18,9 @@ body{background:var(--bg);color:var(--tx);font-family:Georgia,"Times New Roman",
 .v[hidden]{display:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--oc);outline-offset:3px}
+.jk{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;background:none;border:0;padding:0;color:var(--tx)}
+.jk img{width:210px;height:250px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}
+.jk span{display:block;width:300px;height:34px;line-height:34px;text-align:center;font-size:27px;font-weight:bold}
 .big{margin:auto;background:var(--oc);color:#2C2C2A;border-radius:50%;width:210px;height:210px;font-size:22px;font-weight:bold;padding:24px;line-height:1.2}
 .lnk{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mu);font-size:15px;padding:14px}
 .top{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:14px;min-height:40px}
@@ -107,7 +110,7 @@ body.scuro{background:#000}
 <section class="v" id="home">
 <div class="nv" id="nv" hidden><span><b>Nuova versione</b><i id="nvT">Pronta da scaricare</i></span><button id="nvB">Scarica</button></div>
 <div class="ttl"><b>Bluff</b><span>101 riflessioni + 1 jolly</span></div>
-<button class="big" id="bt"></button>
+<button class="jk" id="bt" aria-label="Apri una riflessione"><img id="btI" src="joker-4.webp" alt=""><span id="btT"></span></button>
 <div class="row"><button class="lnk" id="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></svg>Le riflessioni</button><button class="lnk" id="lf"><svg class="ic star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>Preferiti</button></div>
 <div class="row" id="rcp"><button class="lnk" id="lc" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Comparse a sorpresa</button><button class="lnk tm" id="tm" aria-label="Tema"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="tmI" d=""/></svg><span id="tmT"></span></button></div>
 </section>
@@ -289,14 +292,16 @@ var C=[
 "Il jolly|Hai pescato il jolly.|Le altre carte smontano il bluff. Questa dice chi lo giocava: tu, contro te stesso, con un mazzo truccato. Adesso hai visto le carte.|A poker non si vince bluffando da soli."
 ].map(function(r){var a=r.split("|");return{t:a[0],g:a[1],s:a[2],c:a[3]}});
 
-var BTN=["Ci risiamo","Rieccola","Sto per accenderla","Parte il solito film","Adesso proprio","Ecco il bluff"];
+/* Ogni frase del joker ha la sua faccia */
+var BTN=[["Ancora qui?!",7],["Un'altra?",5],["Ci risiamo?",3],["Solo una, vero?",2],["Mi cercavi?",6],["Rieccoci!",1]];
 function R(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function Wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function $(i){return document.getElementById(i)}
 var JK=C.length-1,fav=R("fav",[]),found=R("jk",false),order=[],cur=0,seq=false,mode="all";
 
 var ap=R("ap",0)+1;Wr("ap",ap);
-$("bt").textContent=ap<=3?"Voglio fumare":BTN[Math.floor(Math.random()*BTN.length)];
+var JK=ap<=3?["Vuoi fumare?!",4]:BTN[Math.floor(Math.random()*BTN.length)];
+$("btT").textContent=JK[0];$("btI").src="joker-"+JK[1]+".webp";
 
 function draw(){
   if(Math.random()<1/15)return JK;
