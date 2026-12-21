@@ -358,7 +358,7 @@ $("an").onclick=function(){
   if(seq&&order.length){var k=order.indexOf(cur);show(order[(k+1)%order.length])}
   else{seq=false;show(draw())}
 };
-if(!window.cordova&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+if(!window.cordova&&"serviceWorker" in navigator){var giaRicaricato=false;if(navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener("controllerchange",function(){if(giaRicaricato)return;giaRicaricato=true;location.reload()})}navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})}
 
 /* ---------- Comparse a sorpresa (solo nell'app Android) ---------- */
 var CP=null,ST=null,dove="home";
