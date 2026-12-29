@@ -112,6 +112,12 @@ body.scuro{background:#000}
 .lg-v{color:#cfcfcf;padding:18px 0;font-size:17px}
 .cp-az{width:100%;margin:12px 0 8px}
 .cp-fi{text-align:center;color:#9a9a9a;font-size:14px;margin:26px 0 0}
+/* Aiuto e Privacy (29/12/2026), come nell'app */
+.aiv{overflow:hidden}.ai-sc{flex:1;overflow-y:auto;padding-bottom:16px}
+.ai-b{border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:14px}
+.ai-b h2{font-size:20px;margin:0 0 8px}.ai-b p{font-size:16px;line-height:1.45;margin:0 0 10px}.ai-b p:last-child{margin:0}
+.ai-t{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#34a847;color:#0b0b0b;font-size:20px;font-weight:bold;text-decoration:none;margin:12px 0}
+.ai-l{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;border:2px solid #E0B04A;color:var(--tx);font-size:17px;font-weight:bold;text-decoration:none;margin-top:12px;width:100%}
 </style>
 </head>
 <body>
@@ -122,6 +128,7 @@ body.scuro{background:#000}
 <button class="jk" id="bt" aria-label="Apri una riflessione"><img id="btI" src="joker-4.webp" alt=""><span id="btT"></span></button>
 <div class="row"><button class="lnk" id="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></svg>Le riflessioni</button><button class="lnk" id="lf"><svg class="ic star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>Preferiti</button></div>
 <div class="row" id="rcp"><button class="lnk" id="lc" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Comparse a sorpresa</button><button class="lnk tm" id="tm" aria-label="Tema"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="tmI" d=""/></svg><span id="tmT"></span></button></div>
+<div class="row"><button class="lnk" id="la"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17v.1"/></svg>Aiuto e Privacy</button></div>
 </section>
 
 <section class="v" id="sc" hidden>
@@ -134,6 +141,16 @@ body.scuro{background:#000}
 <div class="top"><button id="bk" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>101 riflessioni + 1 jolly</h1><span style="width:24px"></span></div>
 <div class="tabs"><button id="ta">Tutte</button><button id="tf">Preferiti</button></div>
 <div class="list" id="ls"></div>
+</section>
+
+<section class="v aiv" id="ai" hidden>
+<div class="top"><button id="abk" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Aiuto e Privacy</h1><span style="width:36px"></span></div>
+<div class="ai-sc">
+<div class="ai-b"><h2>Parlane con un esperto</h2><p>Telefono Verde contro il Fumo dell'Istituto Superiore di Sanità. Gratuito e anonimo, dal lunedì al venerdì, 10–16.</p><a class="ai-t" href="tel:800554088">Chiama 800 554 088</a><p>Se la mancanza è forte, o prima di usare farmaci, parla con il tuo medico o un centro antifumo.</p></div>
+<div class="ai-b"><h2>Avvertenza</h2><p>Bluff non è un dispositivo medico e non diagnostica, non tratta, non cura e non previene alcuna condizione medica. Non sostituisce il parere di un professionista sanitario.</p></div>
+<div class="ai-b"><h2>I Testi</h2><p>I testi di Bluff sono originali. Alcune idee nascono da letture sullo smettere di fumare. Bluff non è affiliata ad altri autori o metodi.</p></div>
+<div class="ai-b"><h2>Privacy</h2><p>Nessun account, pubblicità o analisi. Carte preferite e tema restano in questo browser, sul tuo telefono.</p><a class="ai-l" href="privacy.html" style="box-sizing:border-box">Leggi la Privacy Completa</a></div>
+</div>
 </section>
 
 <section class="v cpv" id="cp" hidden>
@@ -318,7 +335,7 @@ function draw(){
   if(!d.length){d=[];for(var i=0;i<JK;i++)d.push(i);for(var k=d.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=d[k];d[k]=d[j];d[j]=x}}
   var r=d.pop();Wr("deck2",d);return r;
 }
-function go(n){["home","sc","el","cp","cm"].forEach(function(v){$(v).hidden=v!==n});document.body.classList.toggle("scuro",n==="cp"||n==="cm")}
+function go(n){["home","sc","el","cp","cm","ai"].forEach(function(v){$(v).hidden=v!==n});document.body.classList.toggle("scuro",n==="cp"||n==="cm")}
 function show(i){
   cur=i;var c=C[i],jk=i===JK;
   if(jk&&!found){found=true;Wr("jk",true)}
@@ -349,6 +366,11 @@ $("lf").onclick=function(){openList("fav")};
 $("ta").onclick=function(){openList("all")};
 $("tf").onclick=function(){openList("fav")};
 $("bk").onclick=function(){go("home")};
+/* Aiuto e Privacy: il tasto indietro del telefono torna alla Home */
+$("la").onclick=function(){go("ai");document.querySelector(".ai-sc").scrollTop=0;if(location.hash!=="#aiuto")history.pushState(null,"","#aiuto")};
+$("abk").onclick=function(){history.replaceState(null,"",location.pathname);go("home")};
+window.addEventListener("popstate",function(){go(location.hash==="#aiuto"?"ai":"home")});
+if(location.hash==="#aiuto")go("ai");
 $("cl").onclick=function(){go("home")};
 $("fv").onclick=function(){
   var k=fav.indexOf(cur);if(k>=0)fav.splice(k,1);else fav.push(cur);
