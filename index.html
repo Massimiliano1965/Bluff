@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bluff</title>
 <link rel="manifest" href="manifest.webmanifest?v=26">
+<script>/* Tema prima del primo disegno, così lo splash è già del colore giusto */
+try{var tm=JSON.parse(localStorage.getItem("tema")||'"auto"');if(tm==="notte")document.documentElement.setAttribute("data-theme","dark");else if(tm==="giorno")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="icon" href="icon-192.png?v=26">
 <meta name="theme-color" content="#EDE9E1">
 <style>
@@ -58,6 +60,55 @@ h1{font-size:20px;margin:0}
 .ttl b{display:block;font-size:34px;letter-spacing:1px}
 .ttl span{color:var(--mu);font-size:16px}
 [hidden]{display:none!important}
+/* Splash (19/12/2026): copertina dell'app all'avvio */
+#avvio{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
+#avvio.via{opacity:0;pointer-events:none}
+.av-c{position:relative;width:150px;height:200px;background:var(--cb);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.3),0 0 0 1px var(--cl)}
+.av-c:before{content:"";position:absolute;inset:7px;border:1.5px solid var(--cf);border-radius:10px}
+.av-c img{position:absolute;left:50%;top:50%;width:112px;transform:translate(-50%,-50%)}
+.av-c .jl{display:flex;font-size:12px}.av-c .jl.a{top:12px;left:12px}.av-c .jl.b{bottom:12px;right:12px}
+#avvio b{font-size:44px;margin-top:34px;letter-spacing:1px}
+#avvio .s1{color:var(--mu);font-size:16px;margin-top:6px}
+#avvio .s2{color:var(--oc);font-size:17px;font-style:italic;margin-top:4px}
+#avvio .f{position:absolute;bottom:42px;font-size:13px;color:var(--mu);letter-spacing:.5px}
+.ttl i{display:block;color:var(--oc);font-size:15px;margin-top:2px}
+/* Le riflessioni come carte da gioco (19/12/2026) */
+:root{--cb:#FFFDF8;--cr:#A8322A;--cn:#2C2C2A;--cm:#8a7f72;--cf:#C9A659;--cl:#d8d0c2}
+:root[data-theme="dark"]{--cb:#2A2723;--cr:#E07A6E;--cn:#EDE9E1;--cm:#B4AA9C;--cf:#B8862F;--cl:#3a3530}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cb:#2A2723;--cr:#E07A6E;--cn:#EDE9E1;--cm:#B4AA9C;--cf:#B8862F;--cl:#3a3530}}
+.tav{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0 16px;perspective:1200px;min-height:0}
+.carta{position:relative;width:100%;max-width:330px;height:100%;max-height:560px;background:var(--cb);color:var(--cn);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 0 1px var(--cl);display:flex;align-items:center;padding:52px 30px}
+.carta:before{content:"";position:absolute;inset:9px;border:1.5px solid var(--cf);border-radius:12px;pointer-events:none}
+.carta .card{margin:0;padding:0;width:100%}
+.carta .t{color:var(--cm);font-size:calc(var(--k,1)*12.5px);letter-spacing:2px;text-transform:uppercase;text-align:center;margin:0 0 12px}
+.carta .g{font-size:calc(var(--k,1)*22px);text-align:center;margin:0 0 6px}
+.carta .s{font-size:calc(var(--k,1)*16.5px);margin:0 0 14px}
+.carta .c{font-size:calc(var(--k,1)*16.5px);text-align:center;color:var(--cm)}
+.seme{text-align:center;font-size:calc(var(--k,1)*22px);margin:0 0 8px;line-height:1.2}
+.ix{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:bold}
+.ix b{font-size:22px}.ix i{font-style:normal;font-size:20px;margin-top:2px}
+.ix.a{top:18px;left:18px}.ix.b{bottom:18px;right:18px;transform:rotate(180deg)}
+.rosso{color:var(--cr)}
+.jl{position:absolute;font-weight:bold;font-size:14px;line-height:1.05;display:none;flex-direction:column;align-items:center;color:var(--cr)}
+.jl.a{top:20px;left:18px}.jl.b{bottom:20px;right:18px;transform:rotate(180deg)}
+.carta.jolly .jl{display:flex}.carta.jolly .ix,.carta.jolly .seme{display:none}
+.carta.jolly .card{text-align:center;padding:0 8px}.carta.jolly .s{text-align:center;font-size:calc(var(--k,1)*15.5px)}
+.carta .jimg{display:block;height:calc(var(--k,1)*200px);width:auto;border-radius:0;margin:0 auto 6px}
+.dorso{position:absolute;inset:0;border-radius:18px;background:#7A1F1F;display:none;align-items:center;justify-content:center;
+ background-image:repeating-linear-gradient(45deg,rgba(224,176,74,.18) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(224,176,74,.18) 0 2px,transparent 2px 14px)}
+.dorso:before{content:"";position:absolute;inset:12px;border:2px solid #E0B04A;border-radius:12px}
+.dorso img{width:110px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.carta.retro .dorso{display:flex}
+@media (max-height:660px){.tocca{margin-bottom:6px}.tav{padding:6px 0 10px}.carta{padding:46px 26px}.carta .s,.carta .c{margin-bottom:10px}.carta .t{margin-bottom:8px}.seme{margin-bottom:4px}}
+#mesc{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center}
+#mesc .mc{position:absolute;width:120px;height:168px;border-radius:12px;background:#7A1F1F;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3);
+ background-image:repeating-linear-gradient(45deg,rgba(224,176,74,.18) 0 2px,transparent 2px 12px),repeating-linear-gradient(-45deg,rgba(224,176,74,.18) 0 2px,transparent 2px 12px)}
+#mesc .mc:before{content:"";position:absolute;inset:7px;border:1.5px solid #E0B04A;border-radius:8px}
+#mesc .mc img{width:62px}
+#ca{cursor:pointer}
+.tocca{text-align:center;color:var(--mu);font-size:14px;height:18px;margin:0 0 10px}
+.cp-nota{margin:-4px 0 10px;font-size:13px;line-height:1.35;color:#E0B04A}
+.list .sm{width:auto;margin-left:-6px;margin-right:10px;font-size:14px}
 .tm span{display:inline-block;width:52px;text-align:left}
 .nv{display:flex;align-items:center;gap:12px;height:72px;padding:0 12px 0 16px;margin-bottom:6px;border:2px solid var(--oc);border-radius:14px;background:var(--oc);color:#2C2C2A}
 .nv span{flex:1;min-width:0}
@@ -91,6 +142,9 @@ body.scuro{background:#000}
 .seg button{flex:1;height:60px;border-radius:14px;border:2px solid #E0B04A;font-size:18px;font-weight:bold;color:#fff}
 .seg button.on{background:#E0B04A;color:#0b0b0b}
 .cp-av{background:#2a1f00;border:2px solid #FFB020;border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.cp-gu{background:#1b1914;border:1.5px solid #E0B04A;border-radius:16px;padding:14px;margin:0 0 12px;display:grid;grid-template-columns:56px 1fr;gap:10px 12px;align-items:center}
+.cp-gu img{width:56px;height:56px;object-fit:contain}.cp-gu p{margin:0;font-size:15px;line-height:1.35;color:#e8e2d4}.cp-gu b{display:block;font-size:17px;color:#E0B04A;margin-bottom:2px}
+.cp-gu button{grid-column:1/-1;height:52px;border-radius:12px;background:#E0B04A;color:#0b0b0b;font-weight:bold;font-size:17px}
 .cp-av p{margin:0 0 10px;font-size:17px;color:#fff}
 .cp-av button,.pm button,.cp-az{height:52px;border-radius:12px;background:#E0B04A;color:#0b0b0b;font-weight:bold;font-size:17px;padding:0 16px}
 .pm{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:10px;border-top:1px solid #333}
@@ -112,20 +166,108 @@ body.scuro{background:#000}
 .lg-v{color:#cfcfcf;padding:18px 0;font-size:17px}
 .cp-az{width:100%;margin:12px 0 8px}
 .cp-fi{text-align:center;color:#9a9a9a;font-size:14px;margin:26px 0 0}
-/* Aiuto e Privacy (29/12/2026), come nell'app */
+
+/* ===== Comparse a sorpresa: impostazioni più fini e allineate (18/12/2026, Massi: «troppo grossolano, non centrate») =====
+   Una sola colonna di destra larga 168 px per tutti i comandi (contatori, orari, euro, data, bottoni),
+   scritte su una riga, righe alte 56 px, interruttori più sottili. */
+.cpv{font-size:17px}
+.cp-top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:56px;margin-bottom:4px}
+.cp-top h1{font-size:19px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+.cp-ic{width:48px;height:48px;margin-left:-8px}
+.cp-ic .ic{width:24px;height:24px}
+.cpv h2{font-size:12.5px;letter-spacing:2.5px;margin:24px 4px 8px;font-weight:bold}
+.cp-box{padding:2px 16px;border-radius:18px;border-color:#2c2c2c;background:#121212}
+.cp-r{min-height:58px;gap:12px}
+.cp-r+.cp-r{border-top:1px solid #222}
+.cp-sep{border-top:1px solid #2c2c2c!important}
+.cp-l,.cp-l2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cp-l{color:#fff}
+.cp-l2{color:#d6d6d6}
+.cp-pr{font-size:15px;color:#a9a9a9;margin:-6px 0 12px;height:20px;line-height:20px}
+.sw{width:54px;height:32px;border-radius:16px;background:#3a3a3a}
+.sw::after{top:3px;left:3px;width:26px;height:26px}
+.sw[aria-checked="true"]::after{left:25px}
+.st{width:168px;justify-content:space-between;gap:0}
+.st button{width:44px;height:44px;border-radius:12px;border:1.5px solid #E0B04A;font-size:0;position:relative}
+.st button::before,.st button::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:#fff;border-radius:1px}
+.st button[data-d="1"]::after{transform:rotate(90deg)}
+.st button[data-d="-1"]::after{display:none}
+.st output{width:80px;font-size:17px}
+.cpv input[type=time],.cpv input[type=date]{width:168px;height:44px;border-width:1.5px;font-size:18px;text-align:center;padding:0 8px;flex:none}
+.cpv input[type=time]::-webkit-calendar-picker-indicator,.cpv input[type=date]::-webkit-calendar-picker-indicator{display:none}
+.cpv input::-webkit-datetime-edit{display:flex;justify-content:center}
+.eu{width:168px;justify-content:space-between;gap:8px}
+.eu input{width:138px;height:44px;border-width:1.5px;font-size:18px;text-align:center}
+.eu b{font-size:18px;width:22px;text-align:center}
+.cp-fa{font-size:13px;color:#8f8f8f;margin-top:1px}
+.cp-tg{width:168px;height:40px;border-width:1.5px;font-size:15px;padding:0}
+#rSmT{min-height:52px;justify-content:flex-end}
+.seg{gap:10px;padding:12px 0}
+.seg button{height:48px;border-width:1.5px;font-size:16px;white-space:nowrap}
+.cp-av{border-width:1.5px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.cp-av p{margin:0;flex:1;font-size:15px;line-height:1.35}
+.cp-av button,.pm button,.cp-az{height:44px;font-size:15px}
+.cp-av button{flex:none;width:120px;padding:0}
+.pm{min-height:64px;gap:12px}
+.pm span{font-size:16px;min-width:0}
+.pm i{font-size:13.5px;line-height:1.3}
+.pm button{width:96px}
+.pm b.ok{width:96px;font-size:20px}
+.cp-no{font-size:13.5px;color:#9a9a9a;margin:10px 6px 0;line-height:1.4}
+.lg{height:60px;border-bottom:1px solid #222}
+.lg b{font-size:14px}
+.lg span{font-size:16px;color:#e6e6e6}
+.cp-az{margin:12px 0 10px}
+.cp-fi{font-size:13px;margin-top:28px}
+/* Saluto del Joker alla chiusura e riepilogo (18/12/2026) */
+#ciao{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg,#111);color:var(--tx)}
+#ciao[hidden]{display:none}
+#ciao img{width:210px;height:250px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28));animation:ciaoIn .35s ease-out both}
+#ciao b{font-size:30px;letter-spacing:.5px}
+@keyframes ciaoIn{from{transform:scale(.7) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.jk span.lungo{font-size:23px}
+@media (max-height:700px){.jk img{width:170px;height:202px}.jk{gap:8px}}
+#home{position:relative}.jr{position:absolute;left:0;right:0;top:0;display:flex;gap:12px;justify-content:center}.jr[hidden]{display:none}
+.jr button{width:144px;height:52px;border-radius:14px;font-size:18px;font-weight:bold;border:2px solid #E0B04A;background:none;color:var(--tx)}
+.jr #jrB,.jr #jmS,.jr #jpS{background:#E0B04A;color:#0b0b0b}
+.cp-pa{display:block;margin:14px 0 10px}
+#rPa .seg button{font-size:15px}
+.cp-tp{display:block;margin:4px auto 2px}
+.jk img.festa{animation:jkSalto .9s ease-out 2}
+@keyframes jkSalto{0%,100%{transform:none}30%{transform:translateY(-26px) rotate(-6deg)}55%{transform:translateY(0) rotate(4deg)}75%{transform:translateY(-8px)}}
+.lg-ri{padding:12px 4px 14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px;line-height:1.4;color:#E0B04A;text-align:center}
+.lg-ri b{display:block;font-size:13px;letter-spacing:1px;color:#cfcfcf;font-weight:normal;margin-bottom:2px}
+/* Novità dopo un aggiornamento (26/12/2026): riquadro a misura fissa */
+#nov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.nov-c{width:100%;max-width:360px;height:500px;max-height:100%;background:var(--bg);border:2px solid #E0B04A;border-radius:22px;padding:18px;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.nov-t{display:flex;align-items:center;gap:14px;height:88px;flex:none}.nov-t img{width:72px;height:86px;object-fit:contain}
+.nov-t b{display:block;font-size:27px}.nov-t span{font-size:15px;color:var(--mu)}
+#novL{flex:1;overflow-y:auto;margin:12px 0;padding:0 0 0 20px}#novL li{font-size:17px;line-height:1.4;margin:0 0 12px}#novL li::marker{color:#E0B04A}
+.nov-c button{height:56px;flex:none;border-radius:14px;background:#E0B04A;color:#0b0b0b;font-size:20px;font-weight:bold}
+/* Aiuto e Privacy (26/12/2026) */
 .aiv{overflow:hidden}.ai-sc{flex:1;overflow-y:auto;padding-bottom:16px}
 .ai-b{border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:14px}
 .ai-b h2{font-size:20px;margin:0 0 8px}.ai-b p{font-size:16px;line-height:1.45;margin:0 0 10px}.ai-b p:last-child{margin:0}
 .ai-t{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#34a847;color:#0b0b0b;font-size:20px;font-weight:bold;text-decoration:none;margin:12px 0}
 .ai-l{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;border:2px solid #E0B04A;color:var(--tx);font-size:17px;font-weight:bold;text-decoration:none;margin-top:12px;width:100%}
+.pr-t h2{font-size:20px;margin:22px 0 6px;color:#8A6420}.pr-t p,.pr-t li{font-size:16px;line-height:1.5}.pr-t p{margin:0 0 10px}.pr-t ul{margin:0 0 10px;padding-left:20px}.pr-t .mu{color:var(--mu);font-size:15px}.pr-t a{color:inherit}
+:root[data-theme="dark"] .pr-t h2{color:#E0B04A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pr-t h2{color:#E0B04A}}
 </style>
 </head>
 <body>
+<div id="avvio" aria-hidden="true"><div class="av-c"><div class="jl a"><span>J</span><span>O</span><span>K</span><span>E</span><span>R</span></div><div class="jl b"><span>J</span><span>O</span><span>K</span><span>E</span><span>R</span></div><img src="joker-4.webp" alt=""></div>
+<b>Bluff</b><span class="s1">101 riflessioni + 1 jolly</span><span class="s2">sul bluff della sigaretta</span><span class="f">Made by Max · trovareparti@gmail.com</span></div>
+<script>(function(){var t0=Date.now(),fatto=false;function via(){if(fatto)return;fatto=true;var d=Math.max(0,1600-(Date.now()-t0));setTimeout(function(){var a=document.getElementById("avvio");a.classList.add("via");setTimeout(function(){a.remove()},450)},d)}
+window.addEventListener("load",via);setTimeout(via,4000)})();</script>
 
 <section class="v" id="home">
 <div class="nv" id="nv" hidden><span><b>Nuova versione</b><i id="nvT">Pronta da scaricare</i></span><button id="nvB">Scarica</button></div>
-<div class="ttl"><b>Bluff</b><span>101 riflessioni + 1 jolly</span></div>
+<div class="ttl"><b>Bluff</b><span>101 riflessioni + 1 jolly</span><i>sul bluff della sigaretta</i></div>
 <button class="jk" id="bt" aria-label="Apri una riflessione"><img id="btI" src="joker-4.webp" alt=""><span id="btT"></span></button>
+<div class="jr" id="jr" hidden><button id="jrC">Così così</button><button id="jrB">Sto bene</button></div>
+<div class="jr" id="jp" hidden><button id="jpN">No, grazie</button><button id="jpS">Sì, pausa</button></div>
+<div class="jr" id="jm2" hidden><button id="jmN">Non ancora</button><button id="jmS">Sì</button></div>
 <div class="row"><button class="lnk" id="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><rect x="4" y="17" width="16" height="2" rx="1"/></svg>Le riflessioni</button><button class="lnk" id="lf"><svg class="ic star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg>Preferiti</button></div>
 <div class="row" id="rcp"><button class="lnk" id="lc" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Comparse a sorpresa</button><button class="lnk tm" id="tm" aria-label="Tema"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="tmI" d=""/></svg><span id="tmT"></span></button></div>
 <div class="row"><button class="lnk" id="la"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 17v.1"/></svg>Aiuto e Privacy</button></div>
@@ -133,8 +275,14 @@ body.scuro{background:#000}
 
 <section class="v" id="sc" hidden>
 <div class="top"><span id="n"></span><button id="fv" aria-label="Preferito"><span id="sv"><img src="joker-firma.webp" alt=""><svg class="bd" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg></span><span class="fvL"><span class="no">Salva</span><span class="si">Preferito</span></span></button></div>
-<div class="card"><img class="jimg" id="jm" src="icon-192.png" alt="" hidden><p class="t" id="ti"></p><p class="g" id="ga"></p><p class="s" id="sm"></p><p class="c" id="ch"></p></div>
-<div class="act"><button class="p" id="an">Ancora</button><button class="o" id="cl">Chiudi</button></div>
+<div class="tav"><div class="carta" id="ca">
+<div class="ix a" aria-hidden="true"><b id="ia"></b><i id="sa"></i></div><div class="ix b" aria-hidden="true"><b id="ib"></b><i id="sb"></i></div>
+<div class="jl a" aria-hidden="true"><span>J</span><span>O</span><span>K</span><span>E</span><span>R</span></div><div class="jl b" aria-hidden="true"><span>J</span><span>O</span><span>K</span><span>E</span><span>R</span></div>
+<div class="card"><img class="jimg" id="jm" src="joker-4.webp" alt="" hidden><p class="t" id="ti"></p><p class="g" id="ga"></p><p class="seme" id="sz" aria-hidden="true"></p><p class="s" id="sm"></p><p class="c" id="ch"></p></div>
+<div class="dorso" aria-hidden="true"><img src="joker-firma.webp" alt=""></div>
+</div></div>
+<p class="tocca">Tocca la carta per la prossima</p>
+<div class="act"><button class="o" id="cl">Chiudi</button><button class="p" id="ha" hidden>Chiedi Aiuto</button></div>
 </section>
 
 <section class="v" id="el" hidden>
@@ -149,17 +297,55 @@ body.scuro{background:#000}
 <div class="ai-b"><h2>Parlane con un esperto</h2><p>Telefono Verde contro il Fumo dell'Istituto Superiore di Sanità. Gratuito e anonimo, dal lunedì al venerdì, 10–16.</p><a class="ai-t" href="tel:800554088">Chiama 800 554 088</a><p>Se la mancanza è forte, o prima di usare farmaci, parla con il tuo medico o un centro antifumo.</p></div>
 <div class="ai-b"><h2>Avvertenza</h2><p>Bluff non è un dispositivo medico e non diagnostica, non tratta, non cura e non previene alcuna condizione medica. Non sostituisce il parere di un professionista sanitario.</p></div>
 <div class="ai-b"><h2>I Testi</h2><p>I testi di Bluff sono originali. Alcune idee nascono da letture sullo smettere di fumare. Bluff non è affiliata ad altri autori o metodi.</p></div>
-<div class="ai-b"><h2>Privacy</h2><p>Nessun account, pubblicità o analisi. Carte preferite e tema restano in questo browser, sul tuo telefono.</p><a class="ai-l" href="privacy.html" style="box-sizing:border-box">Leggi la Privacy Completa</a></div>
+<div class="ai-b"><h2>Privacy</h2><p>Nessun account, pubblicità o analisi. Carte preferite e tema restano in questo browser, sul tuo telefono.</p><button class="ai-l" id="lp">Leggi la Privacy Completa</button></div>
+</div>
+</section>
+
+<section class="v aiv" id="pr" hidden>
+<div class="top"><button id="pbk" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Privacy</h1><span style="width:36px"></span></div>
+<div class="ai-sc pr-t">
+<p class="mu">Aggiornata il 29 dicembre 2026</p>
+
+<h2>In breve</h2>
+<p>Bluff non raccoglie, non invia e non vende nessun dato. Non ci sono account, pubblicità o strumenti di analisi.</p>
+
+<h2>Cosa resta sul telefono</h2>
+<ul>
+<li>Le carte preferite e il punto del mazzo in cui sei arrivato.</li>
+<li>Le impostazioni delle comparse e il registro delle risposte («Sto bene», «Così così»).</li>
+<li>Se lo attivi, il salvadanaio: la spesa al giorno e la data di partenza che scrivi tu.</li>
+</ul>
+<p>Questi dati restano solo nella memoria dell'app sul tuo telefono: sono esclusi dal backup di Android. Disinstallando Bluff, vengono cancellati.</p>
+<p>L'app scaricata fuori dal Play Store controlla sul nostro sito se c'è una versione nuova, senza inviare questi dati.</p>
+
+<h2>Versione dal web</h2>
+<p>Se usi Bluff dal sito, carte preferite e tema restano nel tuo browser. Il sito è ospitato da GitHub, che può registrare l'indirizzo IP di chi lo visita per motivi di sicurezza.</p>
+
+<h2>Permessi dell'app Android</h2>
+<ul>
+<li><b>Notifiche</b>: servono per le comparse a sorpresa.</li>
+<li><b>Avvio all'accensione</b>: serve per riprogrammare le comparse dopo il riavvio del telefono.</li>
+<li><b>Vibrazione</b>: un tocco leggero quando arriva una comparsa (si può spegnere).</li>
+</ul>
+
+<h2>Salute</h2>
+<p>Bluff non è un dispositivo medico e non diagnostica, non tratta, non cura e non previene alcuna condizione medica. Non sostituisce il parere di un professionista sanitario: per la tua salute, o se vuoi un aiuto per smettere di fumare, parla con il tuo medico o con un centro antifumo. Telefono Verde contro il Fumo dell'Istituto Superiore di Sanità: 800 554 088, gratuito e anonimo, dal lunedì al venerdì, 10–16. Bluff non è affiliata all'Istituto.</p>
+
+<h2>Contatti</h2>
+<p>Per qualsiasi domanda: <a href="mailto:trovareparti@gmail.com">trovareparti@gmail.com</a></p>
+<p class="mu">Made by Max</p>
 </div>
 </section>
 
 <section class="v cpv" id="cp" hidden>
 <div class="cp-top"><button id="cbk" class="cp-ic" aria-label="Indietro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Comparse a sorpresa</h1><span style="width:56px"></span></div>
 <div class="cp-sc">
-<div class="cp-av" id="avS" hidden><p>Manca «Mostra sopra le altre app». Senza, arriva solo una notifica.</p><button data-apri="sopra">Sistema ora</button></div>
+<div class="cp-gu" id="gu" hidden><img src="joker-buono-5.webp" alt=""><p><b>Una sorpresa ogni tanto</b>Una frase gentile arriva come notifica, dalle 9 alle 21. Rispondi con un tocco, senza aprire l'app.</p><button id="guB">Attiva le comparse</button></div>
+<div class="cp-av" id="avS" hidden><p id="avST"></p><button id="avSB" data-apri="sopra">Sistema ora</button></div>
 <div class="cp-av" id="avB" hidden><p>Il risparmio batteria può fermare le comparse.</p><button data-apri="batteria">Sistema ora</button></div>
 <div class="cp-box"><div class="cp-r"><span class="cp-l"><b>Comparse attive</b></span><button class="sw" id="kOn" role="switch"></button></div>
-<p class="cp-pr" id="pros"></p></div>
+<div class="cp-sep" id="rPa"><span class="cp-l cp-pa">Pausa</span><div class="seg"><button id="pa1">1 ora</button><button id="pa3">3 ore</button><button id="paG">Fino a domani</button></div></div>
+<p class="cp-pr" id="pros"></p><button class="cp-tg cp-tp" id="paX" hidden>Togli la pausa</button></div>
 
 <h2>Quando</h2>
 <div class="cp-box">
@@ -169,6 +355,7 @@ body.scuro{background:#000}
 <div class="cp-r"><span class="cp-l2">Ogni massimo</span><span class="st"><button data-st="maxMin" data-d="-1">–</button><output id="vMax"></output><button data-st="maxMin" data-d="1">+</button></span></div>
 </div>
 <div class="cp-r cp-sep"><span class="cp-l">In una fascia oraria</span><button class="sw" id="kFa" role="switch"></button></div>
+<p class="cp-nota" id="notaFa" hidden></p>
 <div id="bFa">
 <div class="cp-r"><span class="cp-l2">Dalle</span><input type="time" id="tDa"></div>
 <div class="cp-r"><span class="cp-l2">Alle</span><input type="time" id="tA"></div>
@@ -179,8 +366,10 @@ body.scuro{background:#000}
 
 <h2>Come</h2>
 <div class="cp-box">
-<div class="seg"><button id="mR">Riquadro</button><button id="mC">App completa</button></div>
-<div class="cp-r cp-sep"><span class="cp-l">Solo a schermo acceso e sbloccato</span><button class="sw" id="kSc" role="switch"></button></div>
+<div class="seg"><button id="mB">Banner</button><button id="mR">Riquadro</button><button id="mC">App completa</button></div>
+<p class="cp-nota" id="notaMo"></p>
+<div class="cp-r cp-sep" id="rSc"><span class="cp-l">Solo a telefono sbloccato</span><button class="sw" id="kSc" role="switch"></button></div>
+<div class="cp-r cp-sep"><span class="cp-l">Vibrazione leggera</span><button class="sw" id="kVi" role="switch"></button></div>
 </div>
 
 <h2>Salvadanaio</h2>
@@ -188,15 +377,15 @@ body.scuro{background:#000}
 <div class="cp-r"><span class="cp-l">Usa i miei numeri</span><button class="sw" id="kSd" role="switch"></button></div>
 <p class="cp-pr" id="sdM"></p>
 <div id="bSd">
-<div class="cp-r cp-sep"><span class="cp-l2">Spendevo al giorno</span><span class="eu"><input id="iSp" inputmode="decimal" autocomplete="off"><b>€</b></span></div>
-<div class="cp-r"><span class="cp-l2">Giorno di partenza<i class="cp-fa">Facoltativo</i></span><input type="date" id="iSm"></div>
+<div class="cp-r cp-sep"><span class="cp-l2">Spesa al giorno</span><span class="eu"><input id="iSp" inputmode="decimal" autocomplete="off"><b>€</b></span></div>
+<div class="cp-r"><span class="cp-l2">Partenza<i class="cp-fa">Facoltativo</i></span><input type="date" id="iSm"></div>
 <div class="cp-r" id="rSmT"><span class="cp-l2"></span><button class="cp-tg" id="bSmT">Togli la data</button></div>
 </div>
 </div>
 
 <h2>Prova</h2>
 <div class="cp-box">
-<div class="seg"><button id="pR">Prova riquadro</button><button id="pC">Prova app completa</button></div>
+<div class="seg"><button id="pB">Banner</button><button id="pR">Riquadro</button><button id="pC">App completa</button></div>
 <p class="cp-pr" id="pMsg">Parte dopo 10 secondi. Esci pure dall'app.</p>
 </div>
 
@@ -211,6 +400,8 @@ body.scuro{background:#000}
 </section>
 
 <section class="v cmv" id="cm" hidden><div id="cmb"></div></section>
+<div id="nov" role="dialog" aria-modal="true" aria-labelledby="novH" hidden><div class="nov-c"><div class="nov-t"><img src="joker-buono-5.webp" alt=""><div><b id="novH">Novità</b><span id="novV"></span></div></div><ul id="novL"></ul><button id="novB">Ho Capito</button></div></div>
+<div id="ciao" hidden><img src="joker-buono-5.webp" alt=""><b>Ciao, a presto!</b></div>
 
 <script>
 var C=[
@@ -335,12 +526,17 @@ function draw(){
   if(!d.length){d=[];for(var i=0;i<JK;i++)d.push(i);for(var k=d.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=d[k];d[k]=d[j];d[j]=x}}
   var r=d.pop();Wr("deck2",d);return r;
 }
-function go(n){["home","sc","el","cp","cm","ai"].forEach(function(v){$(v).hidden=v!==n});document.body.classList.toggle("scuro",n==="cp"||n==="cm")}
+function go(n){["home","sc","el","cp","cm","ai","pr"].forEach(function(v){$(v).hidden=v!==n});document.body.classList.toggle("scuro",n==="cp"||n==="cm")}
 function show(i){
-  cur=i;var c=C[i],jk=i===JK;
+  cur=i;var c=C[i],jk=i===JK;$("ha").hidden=true;
   if(jk&&!found){found=true;Wr("jk",true)}
   $("n").textContent=seq&&order.indexOf(i)>=0?(order.indexOf(i)+1)+" / "+order.length:"";
-  $("ti").textContent=jk?"Il jolly":c.t;$("ga").textContent=c.g;$("sm").textContent=c.s;$("ch").textContent=c.c;
+  var SEMI=["♠","♥","♦","♣"],se=SEMI[i%4],ro=i%4===1||i%4===2;
+  $("ca").classList.toggle("jolly",jk);
+  ["ia","ib"].forEach(function(x){$(x).textContent=i+1});["sa","sb","sz"].forEach(function(x){$(x).textContent=se});
+  document.querySelectorAll("#ca .ix").forEach(function(x){x.classList.toggle("rosso",ro)});$("sz").classList.toggle("rosso",ro);
+  $("ti").textContent=jk?"Il jolly":c.t;
+  setTimeout(adatta,0);$("ga").textContent=c.g;$("sm").textContent=c.s;$("ch").textContent=c.c;
   $("jm").hidden=!jk;
   $("sv").classList.toggle("on",fav.indexOf(i)>=0);
   go("sc");
@@ -352,33 +548,88 @@ function items(){
 function openList(m){
   mode=m;$("ta").classList.toggle("on",m==="all");$("tf").classList.toggle("on",m==="fav");
   var L=$("ls");L.innerHTML="";var it=items();
-  if(!it.length){var p=document.createElement("p");p.className="vuoto";p.textContent="Ancora nessun preferito. Tocca la stella su una scheda per salvarla qui.";L.appendChild(p)}
+  if(!it.length){var p=document.createElement("p");p.className="vuoto";p.textContent="Ancora nessun preferito. Tocca il Joker «Salva» su una carta per tenerla qui.";L.appendChild(p)}
   it.forEach(function(i){
     var b=document.createElement("button"),s=document.createElement("span");
-    s.textContent=i===JK?"J":i+1;b.appendChild(s);b.appendChild(document.createTextNode(i===JK?"Il jolly":C[i].t));
+    s.textContent=i===JK?"J":i+1;b.appendChild(s);
+    var sm=document.createElement("span");sm.className="sm";sm.textContent=i===JK?"★":["♠","♥","♦","♣"][i%4];
+    if(i===JK||i%4===1||i%4===2)sm.style.color="var(--cr)";b.appendChild(sm);b.appendChild(document.createTextNode(i===JK?"Il jolly":C[i].t));
     b.onclick=function(){seq=true;order=it;show(i)};L.appendChild(b);
   });
   go("el");
 }
-$("bt").onclick=function(){seq=false;show(draw())};
+/* Mescolata (19/12/2026): toccando il Joker della Home, tre carte coperte si mescolano, poi esce la carta */
+function mescola(dopo){
+  var piano=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(piano||!document.body.animate){dopo();return}
+  var v=document.createElement("div");v.id="mesc";
+  for(var i=0;i<3;i++){var d=document.createElement("div");d.className="mc";var im=document.createElement("img");im.src="joker-firma.webp";im.alt="";d.appendChild(im);v.appendChild(d)}
+  document.body.appendChild(v);
+  var c=v.children,dx=[-70,70,0],fine=0;
+  for(var k=0;k<3;k++){
+    var x=dx[k],a=c[k].animate([{transform:"translate(0,0) rotate(0)"},{transform:"translate("+x+"px,-8px) rotate("+(x/10)+"deg)"},{transform:"translate(0,0) rotate(0)"},{transform:"translate("+(-x)+"px,6px) rotate("+(-x/10)+"deg)"},{transform:"translate(0,0) rotate(0)"}],{duration:760,delay:k*40,easing:"ease-in-out"});
+    a.onfinish=function(){if(++fine===3){dopo();v.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=function(){v.remove()}}};
+  }
+}
+$("bt").onclick=function(){daForte=false;$("jp").hidden=true;$("jr").hidden=true;$("jm2").hidden=true;seq=false;mescola(function(){show(draw())})};
 $("lk").onclick=function(){openList("all")};
 $("lf").onclick=function(){openList("fav")};
 $("ta").onclick=function(){openList("all")};
 $("tf").onclick=function(){openList("fav")};
 $("bk").onclick=function(){go("home")};
-/* Aiuto e Privacy: il tasto indietro del telefono torna alla Home */
-$("la").onclick=function(){go("ai");document.querySelector(".ai-sc").scrollTop=0;if(location.hash!=="#aiuto")history.pushState(null,"","#aiuto")};
-$("abk").onclick=function(){history.replaceState(null,"",location.pathname);go("home")};
-window.addEventListener("popstate",function(){go(location.hash==="#aiuto"?"ai":"home")});
-if(location.hash==="#aiuto")go("ai");
-$("cl").onclick=function(){go("home")};
+/* Aiuto e Privacy (26/12/2026): si torna da dove si era partiti */
+var aiDa="home";
+function apriAiuto(da){aiDa=da;go("ai");document.querySelector(".ai-sc").scrollTop=0}
+function chiudiAiuto(){go(aiDa);if(aiDa==="sc")adatta()}
+$("la").onclick=function(){apriAiuto("home")};
+$("ha").onclick=function(){apriAiuto("sc")};
+$("abk").onclick=chiudiAiuto;
+/* Privacy completa dentro l'app: niente browser. Stesso testo di privacy.html del sito */
+$("lp").onclick=function(){go("pr");document.querySelector("#pr .ai-sc").scrollTop=0};
+$("pbk").onclick=function(){go("ai")};
+/* Dalla carta forte, Chiudi torna dal Joker invece di chiudere l'app */
+var daForte=false;
+$("cl").onclick=function(){if(daForte){daForte=false;dove="home";go("home");
+  if(chiediPausa){chiediPausa=false;$("btT").textContent="Pausa fino a domani?";$("btT").classList.add("lungo");$("jp").hidden=false;posJr()}return}salutaEChiudi()};
+$("jpN").onclick=function(){$("jp").hidden=true;$("btT").textContent="Sono qui, se serve."};
+$("jpS").onclick=function(){$("jp").hidden=true;PZ="G";localStorage.setItem("bl_pz",PZ);if(CP&&ST)cambia("pausaFino",domattina());$("btT").textContent="A domani.";$("btI").src="joker-buono-5.webp"};
 $("fv").onclick=function(){
   var k=fav.indexOf(cur);if(k>=0)fav.splice(k,1);else fav.push(cur);
   Wr("fav",fav);$("sv").classList.toggle("on",fav.indexOf(cur)>=0);
 };
-$("an").onclick=function(){
-  if(seq&&order.length){var k=order.indexOf(cur);show(order[(k+1)%order.length])}
-  else{seq=false;show(draw())}
+/* Il testo si adatta alla carta (19/12/2026): la carta ha misura fissa; se il testo
+   (carattere del telefono più grande, schermo basso) non ci sta, si rimpicciolisce quanto basta */
+function adatta(){
+  var ca=$("ca"),cd=ca.querySelector(".card");if(!ca.offsetHeight)return;
+  var st=getComputedStyle(ca),spazio=ca.clientHeight-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom);
+  var k=1;ca.style.setProperty("--k",k);
+  while(cd.scrollHeight>spazio&&k>0.55){k-=0.03;ca.style.setProperty("--k",k.toFixed(2))}
+}
+window.addEventListener("resize",function(){if(!$("sc").hidden)adatta()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!$("sc").hidden)adatta()});
+/* «Ancora»: la carta si gira, si vede il dorso, poi si scopre la nuova (19/12/2026) */
+var girando=false;
+function gira(dopo){
+  var ca=$("ca"),piano=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(piano||!ca.animate){dopo();return}
+  girando=true;
+  var a=ca.animate([{transform:"rotateY(0)"},{transform:"rotateY(90deg)"}],{duration:160,easing:"ease-in"});
+  a.onfinish=function(){
+    ca.classList.add("retro");
+    var b=ca.animate([{transform:"rotateY(-90deg)"},{transform:"rotateY(0)"},{transform:"rotateY(0)"},{transform:"rotateY(90deg)"}],{duration:620,easing:"ease-in-out"});
+    b.onfinish=function(){
+      ca.classList.remove("retro");dopo();
+      var c=ca.animate([{transform:"rotateY(-90deg)"},{transform:"rotateY(0)"}],{duration:180,easing:"ease-out"});
+      c.onfinish=function(){girando=false};
+    };
+  };
+}
+$("ca").onclick=function(){
+  if(girando)return;
+  gira(function(){
+    if(seq&&order.length){var k=order.indexOf(cur);show(order[(k+1)%order.length])}
+    else{seq=false;show(draw())}
+  });
 };
 if(!window.cordova&&"serviceWorker" in navigator){var giaRicaricato=false;if(navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener("controllerchange",function(){if(giaRicaricato)return;giaRicaricato=true;location.reload()})}navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})}
 
@@ -400,25 +651,37 @@ function sw(id,v){$(id).setAttribute("aria-checked",v?"true":"false")}
 
 function disegna(){
   if(!ST)return;var c=ST.cfg,p=ST.perm;CP=c;
-  sw("kOn",c.on);sw("kIv",c.intervallo);sw("kFa",c.fascia);sw("kSc",c.schermo);
+  sw("kOn",c.on);var pz=inPausa();$("paX").hidden=!pz;
+  $("pa1").classList.toggle("on",pz&&PZ==="1");$("pa3").classList.toggle("on",pz&&PZ==="3");$("paG").classList.toggle("on",pz&&PZ==="G");sw("kVi",c.vibra!==false);$("notaFa").hidden=!c.fascia;if(c.fascia)$("notaFa").textContent="Le frasi sulla giornata passata arrivano nelle ultime 3 ore della fascia (qui dalle "+hhmm(((c.a-180)%1440+1440)%1440)+").";$("rPa").hidden=!c.on;sw("kIv",c.intervallo);sw("kFa",c.fascia);sw("kSc",c.schermo);
   $("bIv").hidden=!c.intervallo;$("bFa").hidden=!c.fascia;$("bMx").hidden=c.fascia;
   $("vMin").textContent=fmtMin(c.minMin);$("vMax").textContent=fmtMin(c.maxMin);
   $("vVo").textContent=c.volte;$("vMx").textContent=c.maxGiorno;
   if(document.activeElement!==$("tDa"))$("tDa").value=hhmm(c.da);
   if(document.activeElement!==$("tA"))$("tA").value=hhmm(c.a);
-  $("mR").classList.toggle("on",c.modo!=="completa");$("mC").classList.toggle("on",c.modo==="completa");
+  var mo=c.modo==="completa"||c.modo==="riquadro"?c.modo:"banner",ba=mo==="banner";
+  /* Versione Play Store: solo banner, niente permesso «sopra le altre app» */
+  if(window.BLUFF_PLAY){if(!ba){c.modo="banner";mo="banner";ba=true;setTimeout(salva,0)}
+    ["mB","mR","mC","pR","pC"].forEach(function(x){$(x).hidden=true});$("pB").textContent="Prova adesso";}
+  $("mB").classList.toggle("on",ba);$("mR").classList.toggle("on",mo==="riquadro");$("mC").classList.toggle("on",mo==="completa");
+  $("rSc").hidden=ba;$("notaMo").textContent=ba?"Arriva come notifica con i pulsanti: nessun permesso speciale.":mo==="riquadro"?"Compare sopra le altre app: serve un permesso speciale.":"Si apre Bluff e il Joker ti chiede come stai: serve un permesso speciale.";
+  $("gu").hidden=c.on||localStorage.getItem("guida")==="1";
   sw("kSd",c.salvadanaio);$("bSd").hidden=!c.salvadanaio;
   if(document.activeElement!==$("iSp"))$("iSp").value=(c.spesa/100).toFixed(2).replace(".",",");
   if(document.activeElement!==$("iSm"))$("iSm").value=c.smesso||"";
   $("rSmT").hidden=!c.smesso;
-  $("sdM").textContent=!c.salvadanaio?"Ora uso la media: 6,30 € al giorno.":
+  $("sdM").textContent=!c.salvadanaio?"Stima: 12 sigarette al giorno, 3,85 €.":
     (c.smesso?(ST.finora>=100?"Finora: "+euro(Math.floor(ST.finora/100)):"Finora: 0 €"):"Metti il giorno per vedere quanto hai da parte.");
-  $("pros").textContent=c.on?(ST.prossima?"Prossima: "+quando(ST.prossima):"Prossima: in calcolo"):"Spente";
-  $("avS").hidden=!(c.on&&!p.sopra);$("avB").hidden=!(c.on&&p.sopra&&!p.batteria);
-  var P=[["sopra","Mostra sopra le altre app","Necessario per farla comparire"],
+  $("pros").textContent=!c.on?"Spente":(inPausa()?"In pausa fino a "+quando(c.pausaFino).toLowerCase():(ST.prossima?"Prossima: "+quando(ST.prossima):"Prossima: in calcolo"));
+  var manca=ba?!p.notifiche:!p.sopra;
+  $("avST").textContent=ba?"Le notifiche sono spente: senza, le comparse non arrivano.":"Manca «Mostra sopra le altre app». Senza, arriva solo una notifica.";
+  $("avSB").textContent=ba?"Consenti":"Sistema ora";$("avSB").setAttribute("data-apri",ba?"notifiche":"sopra");
+  $("avS").hidden=!(c.on&&manca);$("avB").hidden=!(c.on&&!manca&&!p.batteria);
+  var P=ba?[["notifiche","Notifiche","Necessarie: le comparse arrivano come banner"],
+         ["batteria","Nessun limite di batteria","Consigliato, così il timer non si ferma"]]:
+        [["sopra","Mostra sopra le altre app","Necessario per farla comparire"],
          ["batteria","Nessun limite di batteria","Consigliato, così il timer non si ferma"],
          ["notifiche","Notifiche","Riserva, se il riquadro non può aprirsi"]];
-  if(!p.precise)P.push(["precise","Sveglie precise","Per gli orari esatti"]);
+  if(!p.precise&&!window.BLUFF_PLAY)P.push(["precise","Sveglie precise","Per gli orari esatti"]);
   var B=$("perm");B.innerHTML="";
   P.forEach(function(x){
     var r=document.createElement("div");r.className="pm";
@@ -429,6 +692,7 @@ function disegna(){
     B.appendChild(r);
   });
   var L=$("log");L.innerHTML="";
+  var R=riepilogo();if(R){var q=document.createElement("p");q.className="lg-ri";var qb=document.createElement("b");qb.textContent="QUESTA SETTIMANA";q.appendChild(qb);q.appendChild(document.createTextNode(R));L.appendChild(q)}
   if(!ST.log.length){var v=document.createElement("p");v.className="lg-v";v.textContent="Ancora niente.";L.appendChild(v)}
   ST.log.forEach(function(e){
     var r=document.createElement("div");r.className="lg";
@@ -437,33 +701,132 @@ function disegna(){
     r.appendChild(b);r.appendChild(s);L.appendChild(r);
   });
 }
+var PZ=localStorage.getItem("bl_pz")||"G";
+function inPausa(){return !!(ST&&ST.cfg.pausaFino&&ST.cfg.pausaFino>Date.now())}
+/* Fine della pausa: domani all'inizio della fascia (se c'è) o alle 8:00 */
+/* Prossima mattina (19/12/2026): toccata dopo mezzanotte vale per questa mattina, non per quella dopo */
+function domattina(){var d=new Date(),m=CP&&CP.fascia?CP.da:480;d.setHours(Math.floor(m/60),m%60,0,0);if(d.getTime()<=Date.now())d.setDate(d.getDate()+1);return d.getTime()}
+/* Riepilogo degli ultimi 7 giorni dal registro */
+function riepilogo(){
+  var da=Date.now()-7*864e5,n=0,b=0,r=0;
+  ST.log.forEach(function(e){if(e.t<da||/prova/i.test(e.modo))return;n++;
+    if(/^Sto bene/.test(e.esito))b++;if(/respiro fatto/.test(e.esito))r++});
+  if(!n)return "";
+  return n+(n===1?" comparsa":" comparse")+" · "+b+" Sto bene · "+r+(r===1?" respiro":" respiri");
+}
+/* Traguardi del salvadanaio: il Joker li dice una volta sola */
+var TRAG=[50,100,250,500,1000,2000,3000,5000,10000];
+function traguardo(){
+  if(!ST||!ST.cfg.salvadanaio||!ST.cfg.smesso)return 0;
+  var e=Math.floor(ST.finora/100),fatto=Math.max(+(localStorage.getItem("bl_trag")||0),+(ST.cfg.trag||0)),t=0;
+  TRAG.forEach(function(x){if(e>=x&&x>fatto)t=x});
+  return t;
+}
+/* Traguardi in giorni dalla Partenza (18/12/2026): 7, 30, 100, 365 */
+var TRAG_G=[7,30,100,365];
+function traguardoGiorni(){
+  if(!ST||!ST.cfg.smesso)return 0;
+  var p=ST.cfg.smesso.split("-"),g=Math.floor((Date.now()-new Date(+p[0],+p[1]-1,+p[2]).getTime())/864e5);
+  var fatto=Math.max(+(localStorage.getItem("bl_tragG")||0),+(ST.cfg.tragG||0)),t=0;
+  TRAG_G.forEach(function(x){if(g>=x&&x>fatto)t=x});
+  return t;
+}
+function diciTraguardo(testo){
+  var tx=testo;
+  if(!tx){
+    var t=traguardo();
+    if(t){localStorage.setItem("bl_trag",String(t));if(CP){CP.trag=t;salva()}tx="Già "+euro(t)+" da parte!"}
+    else{var g=traguardoGiorni();if(!g)return false;localStorage.setItem("bl_tragG",String(g));if(CP){CP.tragG=g;salva()}tx="Già "+g+" giorni in libertà!"}
+  }
+  $("btT").textContent=tx;$("btT").classList.toggle("lungo",tx.length>18);$("btI").src=/giorni/.test(tx)?"joker-buono-0.webp":"joker-buono-7.webp";
+  var im=$("btI");im.classList.remove("festa");void im.offsetWidth;im.classList.add("festa");
+  return true;
+}
+/* Chiudi (18/12/2026, Massi): il Joker saluta e l'app si chiude */
+function salutaEChiudi(){
+  $("ciao").hidden=false;
+  setTimeout(function(){
+    if(navigator.app&&navigator.app.exitApp)navigator.app.exitApp();
+    else{$("ciao").hidden=true;go("home")}
+  },1400);
+}
 function euro(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"}
 function aggiorna(){if(window.BluffComparse)BluffComparse.leggi(function(s){ST=s;disegna()},function(){})}
 function salva(){if(!CP)return;BluffComparse.salva(function(s){ST=s;disegna()},function(){},CP)}
 function cambia(k,v){CP[k]=v;ST.cfg=CP;disegna();salva()}
 
 function apriComparse(){go("cp");dove="cp";aggiorna()}
+/* App completa (18/12/2026, Massi): si apre solo l'app, senza riquadro né pulsanti.
+   È il Joker della Home a chiedere «Come stai?»; toccandolo si apre una riflessione come sempre. */
 function mostraComparsa(d){
-  dove="cm";go("cm");
-  var fatto=false;
-  function chiudi(e){if(!fatto){fatto=true;BluffComparse.esito(null,null,d.id,e)}dove="home";go("home")}
-  BluffCheck.monta($("cmb"),{testo:d.testo,prova:d.prova,etApri:"Le riflessioni"},{
-    esito:function(e){BluffComparse.esito(null,null,d.id,e)},
-    chiudi:chiudi,
-    apri:function(){fatto=true;BluffComparse.esito(null,null,d.id,"Aperta l'app");dove="home";go("home")}
-  });
-  mostraComparsa.chiudi=function(){chiudi("Chiusa")};
+  dove="home";go("home");
+  var tg=/^Già .+ (da parte|giorni in libertà)!$/.test(d.testo||"")?d.testo:"";
+  var detto=diciTraguardo(tg);if(!detto){var dq=[["Come stai?","buono-9"],["Come va?","buono-3"],["Tutto a posto?","buono-1"]][Math.floor(Math.random()*3)];$("btT").textContent=dq[0];$("btT").classList.remove("lungo");$("btI").src="joker-"+dq[1]+".webp"}
+  BluffComparse.esito(null,null,d.id,detto?"Aperta l'app: il Joker festeggia":"Aperta l'app: il Joker chiede come stai");
+  /* Sto bene / Così così sotto il Joker (21/12/2026): «Così così» fa partire il respiro guidato */
+  CMP=detto?0:d.id;$("jr").hidden=detto;$("jm2").hidden=true;posJr();
+  if(!detto){var a=function(l){return l[Math.floor(Math.random()*l.length)]};$("jrB").textContent=a(["Sto bene","Sto bene","Tutto ok","Alla grande"]);$("jrC").textContent=a(["Così così","Così così","Insomma…","Mica tanto"])}
 }
+var CMP=0;
+/* Bilancio della sera (22/12/2026, Massi): una volta al giorno, aprendo Bluff dalle 19 */
+function diciBilancio(){
+  if(!ST||!ST.log||new Date().getHours()<19||CMP||!$("jr").hidden||!$("jm2").hidden)return false;
+  var g=new Date().toDateString();if(localStorage.getItem("bilancio")===g)return false;
+  var b=0,r=0;ST.log.forEach(function(e){if(new Date(e.t).toDateString()!==g||/prova/i.test(e.modo))return;
+    if(/^Sto bene|^Così così: respiro fatto, va meglio/.test(e.esito))b++;if(/respiro fatto/.test(e.esito))r++});
+  if(!b&&!r)return false;
+  try{localStorage.setItem("bilancio",g)}catch(e){}
+  var t="Oggi: "+(b?b+(b===1?" volta bene":" volte bene"):"")+(b&&r?", ":"")+(r?r+(r===1?" respiro":" respiri"):"");
+  if(t.length>29)t="Oggi: "+(b?b+" bene":"")+(b&&r?" · ":"")+(r?r+" respiri":"");
+  $("btT").textContent=t;$("btT").classList.toggle("lungo",t.length>18);$("btI").src="joker-buono-1.webp";return true;
+}
+/* Pulsanti subito sotto la domanda del Joker, senza spostarlo */
+function posJr(){if($("home").hidden)return;var h=$("home").getBoundingClientRect(),t=$("btT").getBoundingClientRect(),l=$("lk").getBoundingClientRect(),
+  yy=Math.min(t.bottom-h.top+16,l.top-h.top-62),y=yy+"px";$("jr").style.top=y;$("jm2").style.top=y;$("jp").style.top=y}
+/* Dopo il respiro (21/12/2026, Massi): «Sì» = il Joker è contento; «Non ancora» = una carta forte */
+var FORTI=[99,4,3,16,64,14,8,100,72,95];
+$("jmS").onclick=function(){$("jm2").hidden=true;rispostaJoker("Così così: respiro fatto, va meglio");CMP=0;$("btT").textContent="Bene così.";$("btI").src="joker-buono-1.webp"};
+/* Due «Non ancora» nello stesso giorno (21/12/2026, Massi): il Joker propone la pausa fino a domani */
+var chiediPausa=false;
+function oggiK(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function cartaForte(){var na=R("nonAncora",{});if(na.g!==oggiK())na={g:oggiK(),n:0};na.n++;Wr("nonAncora",na);chiediPausa=na.n>=2&&!!(ST&&ST.cfg.on);
+  var u=R("forte",-1),k=Math.floor(Math.random()*FORTI.length);if(FORTI[k]===u)k=(k+1)%FORTI.length;Wr("forte",FORTI[k]);
+  $("jr").hidden=true;$("jm2").hidden=true;
+  $("btT").textContent="Sono qui, se serve.";$("btT").classList.add("lungo");$("btI").src="joker-buono-9.webp";seq=false;show(FORTI[k]);daForte=true;
+  /* Dal secondo «Non ancora» del giorno: aiuto vero, anche con le comparse spente */
+  $("ha").hidden=na.n<2}
+$("jmN").onclick=function(){$("jm2").hidden=true;rispostaJoker("Così così: respiro fatto, non ancora");CMP=0;cartaForte()};
+/* «Una carta» dal riquadro dopo il respiro: Bluff si apre su una carta forte */
+function forteDalRiquadro(){if(!window.BluffComparse||!BluffComparse.forte)return;BluffComparse.forte(function(t){t=+t||0;if(t&&Date.now()-t<120000){dove="home";go("home");cartaForte()}},function(){})}
+document.addEventListener("deviceready",function(){setTimeout(forteDalRiquadro,300);document.addEventListener("resume",function(){setTimeout(forteDalRiquadro,300)})},false);
+window.addEventListener("resize",posJr);
+function rispostaJoker(e){if(CMP)BluffComparse.esito(null,null,CMP,e)}
+$("jrB").onclick=function(){$("jr").hidden=true;rispostaJoker("Sto bene");$("btT").textContent="Bene così.";$("btI").src="joker-buono-5.webp"};
+$("jrC").onclick=function(){
+  $("jr").hidden=true;var id=CMP,tq=$("btT").textContent||"Come stai?";dove="cm";go("cm");
+  function via(e){var f=/respiro fatto/.test(e||"");CMP=f?id:0;dove="home";go("home");$("btT").textContent=f?"Va un po' meglio?":"A dopo.";$("btI").src="joker-buono-5.webp";if(f){$("jm2").hidden=false;posJr()}}
+  BluffCheck.monta($("cmb"),{testo:tq,respiro:true,inApp:true},{esito:function(e){if(id)BluffComparse.esito(null,null,id,e)},chiudi:function(e){if(id&&e)BluffComparse.esito(null,null,id,e);via(e)},apri:function(){via()}});
+};
 
 document.addEventListener("deviceready",function(){
   if(!window.BluffComparse)return;
   $("lc").hidden=false;
   $("lc").onclick=apriComparse;
   $("cbk").onclick=function(){dove="home";go("home")};
-  $("kOn").onclick=function(){cambia("on",!CP.on)};
+  function chiediNotifiche(){if(ST&&ST.perm&&!ST.perm.notifiche)BluffComparse.apri(function(){aggiorna()},function(){},"notifiche")}
+  $("kOn").onclick=function(){var v=!CP.on;cambia("on",v);if(v&&CP.modo!=="completa"&&CP.modo!=="riquadro")chiediNotifiche()};
+  /* Primo avvio guidato (21/12/2026): un tocco e partono, come banner */
+  $("guB").onclick=function(){try{localStorage.setItem("guida","1")}catch(e){}CP.modo="banner";cambia("on",true);chiediNotifiche()};
+  $("pa1").onclick=function(){PZ="1";localStorage.setItem("bl_pz",PZ);cambia("pausaFino",Date.now()+36e5)};
+  $("pa3").onclick=function(){PZ="3";localStorage.setItem("bl_pz",PZ);cambia("pausaFino",Date.now()+108e5)};
+  $("paG").onclick=function(){PZ="G";localStorage.setItem("bl_pz",PZ);cambia("pausaFino",domattina())};
+  $("paX").onclick=function(){cambia("pausaFino",0)};
+  $("kVi").onclick=function(){cambia("vibra",CP.vibra===false)};
+  BluffComparse.leggi(function(s){ST=s;CP=s.cfg;if(dove==="home"&&!diciTraguardo())diciBilancio()},function(){});
   $("kIv").onclick=function(){var v=!CP.intervallo;if(!v&&!CP.fascia)return;cambia("intervallo",v)};
   $("kFa").onclick=function(){var v=!CP.fascia;if(!v&&!CP.intervallo)return;cambia("fascia",v)};
   $("kSc").onclick=function(){cambia("schermo",!CP.schermo)};
+  $("mB").onclick=function(){cambia("modo","banner");if(CP.on)chiediNotifiche()};
   $("mR").onclick=function(){cambia("modo","riquadro")};
   $("kSd").onclick=function(){cambia("salvadanaio",!CP.salvadanaio)};
   $("iSp").onchange=function(){var v=parseFloat(String(this.value).replace(",","."));if(isNaN(v))v=CP.spesa/100;v=Math.max(0.5,Math.min(50,v));cambia("spesa",Math.round(v*100))};
@@ -487,6 +850,7 @@ document.addEventListener("deviceready",function(){
     if(t)BluffComparse.apri(function(){aggiorna()},function(){},t.getAttribute("data-apri"));
   });
   function prova(m){BluffComparse.prova(function(){$("pMsg").textContent="Arriva tra 10 secondi. Esci pure dall'app."},function(){},m)}
+  $("pB").onclick=function(){prova("banner")};
   $("pR").onclick=function(){prova("riquadro")};
   $("pC").onclick=function(){prova("completa")};
   $("az").onclick=function(){if(confirm("Azzerare il registro?"))BluffComparse.azzera(function(s){ST=s;disegna()},function(){})};
@@ -498,8 +862,9 @@ document.addEventListener("deviceready",function(){
 /* Avviso «Nuova versione»: chiede al sito qual è l'ultima build */
 window.BLUFF_BUILD=0;
 var SITO="https://turnup.trovareparti.workers.dev/api/bluff/";
+window.BLUFF_PLAY=0;
 function controllaVersione(){
-  if(!window.BLUFF_BUILD||!window.fetch)return;
+  if(window.BLUFF_PLAY||!window.BLUFF_BUILD||!window.fetch)return;
   fetch(SITO+"versione",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
     if(d&&d.build>window.BLUFF_BUILD){$("nvT").textContent="Versione "+d.build+" · ora hai la "+window.BLUFF_BUILD;$("nv").hidden=false}
   }).catch(function(){});
@@ -509,6 +874,27 @@ $("nvB").onclick=function(){
   if(window.cordova&&cordova.InAppBrowser)cordova.InAppBrowser.open(u,"_system");else window.open(u,"_blank");
 };
 document.addEventListener("deviceready",function(){controllaVersione();document.addEventListener("resume",controllaVersione)},false);
+
+/* Novità: compaiono una volta sola, alla prima apertura dopo un aggiornamento.
+   Per aggiungerne: nuova riga in fondo con n più alto. SOLO cose pubbliche: mai gesti nascosti,
+   funzioni riservate o segrete, nomi, email o altri dati personali. */
+var NOVITA=[
+  {n:1,v:["Nuova pagina «Aiuto e Privacy», con il Telefono Verde contro il Fumo.","Cinque riflessioni riscritte, più chiare.","Stima del risparmio più precisa.","Dopo ogni aggiornamento trovi qui le novità."]},
+  {n:2,v:["La Privacy completa si legge dentro l'app, anche senza internet."]}
+];
+function chiudiNovita(){$("nov").hidden=true}
+$("novB").onclick=chiudiNovita;
+function mostraNovita(){
+  var ult=NOVITA[NOVITA.length-1].n,vista=R("novita",null);
+  if(vista===null)vista=ap>1?0:ult; /* installazione nuova: niente novità */
+  if(vista>=ult){Wr("novita",ult);return}
+  if($("home").hidden||CMP||!$("jr").hidden||!$("ciao").hidden)return; /* c'è una comparsa: alla prossima apertura */
+  var L=$("novL");L.innerHTML="";
+  NOVITA.forEach(function(x){if(x.n>vista)x.v.forEach(function(t){var l=document.createElement("li");l.textContent=t;L.insertBefore(l,null)})});
+  $("novV").textContent=window.BLUFF_BUILD?"Versione "+window.BLUFF_BUILD:"Bluff aggiornata";
+  $("nov").hidden=false;Wr("novita",ult);
+}
+document.addEventListener("deviceready",function(){setTimeout(mostraNovita,2300)},false);
 
 /* Tema: Auto (segue il telefono), Notte, Giorno */
 var TEMI=["auto","notte","giorno"],ICO={
@@ -534,11 +920,26 @@ document.addEventListener("deviceready",applicaTema,false);
 
 /* Tasto indietro di Android: torna alla pagina precedente */
 document.addEventListener("backbutton",function(){
-  if(!$("cm").hidden){if(mostraComparsa.chiudi)mostraComparsa.chiudi();return}
+  if(!$("nov").hidden){chiudiNovita();return}
   if(!$("home").hidden){if(navigator.app&&navigator.app.exitApp)navigator.app.exitApp();return}
+  if(!$("pr").hidden){go("ai");return}
+  if(!$("ai").hidden){chiudiAiuto();return}
   if(!$("sc").hidden&&seq){go("el");return}
+  if(!$("cm").hidden){CMP=0;$("btT").textContent="A dopo.";$("btI").src="joker-buono-5.webp"}
   dove="home";go("home");
 },false);
+
+/* Solo sito: il tasto indietro del telefono torna alla pagina prima, come nell'app */
+(function(){
+  var vai=go;
+  go=function(n){vai(n);if(n!=="home"){if(!history.state)history.pushState({bluff:1},"")}else if(history.state)history.back()};
+  window.addEventListener("popstate",function(){
+    if(!$("home").hidden)return;
+    document.dispatchEvent(new Event("backbutton"));
+    if($("home").hidden&&!history.state)history.pushState({bluff:1},"");
+  });
+  if(location.hash==="#aiuto"){history.replaceState(null,"",location.pathname);apriAiuto("home")}
+})();
 </script>
 </body>
 </html>
