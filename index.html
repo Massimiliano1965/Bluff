@@ -506,7 +506,7 @@ var C=[
 "Il pacchetto dimenticato|Trovi un pacchetto dimenticato in una giacca.|Tre sigarette, tre dosi senza storia. Non è un tesoro: è un conto aperto. Buttarlo non ti toglie niente.|Quello che butti non ti manca.",
 "La voglia dura poco|Ti prende all’improvviso, e sembra non passare mai.|Una voglia dura pochi minuti. Se le dai da mangiare, si ripresenta; se non lo fai, si spegne da sola e non lascia niente.|Più corta di una canzone alla radio.",
 "Tutto qui|Tutto qui? Doveva esserci qualcosa di più.|Non c’era niente di più: solo un meccanismo semplice, venduto come un mistero. Chi lo ha capito non ha bisogno d’altro.|Dietro il sipario non c’era nessun mago.",
-"Il jolly|Il jolly sei tu.|La sigaretta ha una carta sola: la voglia. Tu ne hai tante: aspettare, respirare, uscire, chiamare qualcuno. E la voglia passa anche se non fumi.|Lei ha una carta. Tu hai il mazzo."
+"Il jolly|Il jolly sei tu.|La sigaretta ha **una carta sola: la voglia**. Tu ne hai tante: aspettare, respirare, uscire, chiamare qualcuno. E **la voglia passa anche se non fumi**.|Lei ha una carta. **Tu hai il mazzo.**"
 ].map(function(r){var a=r.split("|");return{t:a[0],g:a[1],s:a[2],c:a[3]}});
 
 /* Ogni frase del joker ha la sua faccia */
@@ -532,6 +532,8 @@ function draw(){
   var r=d.pop();Wr("deck2",d);return r;
 }
 function go(n){["home","sc","el","cp","cm","ai","pr"].forEach(function(v){$(v).hidden=v!==n});document.body.classList.toggle("scuro",n==="cp"||n==="cm")}
+/* Nei testi delle carte, **parole** = grassetto (29/12/2026) */
+function grassetto(el,t){el.textContent="";t.split("**").forEach(function(x,i){if(!x)return;if(i%2){var b=document.createElement("b");b.textContent=x;el.appendChild(b)}else el.appendChild(document.createTextNode(x))})}
 function show(i){
   cur=i;var c=C[i],jk=i===JK;$("ha").hidden=true;
   if(jk&&!found){found=true;Wr("jk",true)}
@@ -541,7 +543,7 @@ function show(i){
   ["ia","ib"].forEach(function(x){$(x).textContent=i+1});["sa","sb","sz"].forEach(function(x){$(x).textContent=se});
   document.querySelectorAll("#ca .ix").forEach(function(x){x.classList.toggle("rosso",ro)});$("sz").classList.toggle("rosso",ro);
   $("ti").textContent=jk?"Il jolly":c.t;
-  setTimeout(adatta,0);$("ga").textContent=c.g;$("sm").textContent=c.s;$("ch").textContent=c.c;
+  setTimeout(adatta,0);$("ga").textContent=c.g;grassetto($("sm"),c.s);grassetto($("ch"),c.c);
   $("jm").hidden=!jk;
   $("sv").classList.toggle("on",fav.indexOf(i)>=0);
   go("sc");
