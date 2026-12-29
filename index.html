@@ -506,7 +506,7 @@ var C=[
 "Il pacchetto dimenticato|Trovi un pacchetto dimenticato in una giacca.|Tre sigarette, tre dosi senza storia. Non è un tesoro: è un conto aperto. Buttarlo non ti toglie niente.|Quello che butti non ti manca.",
 "La voglia dura poco|Ti prende all’improvviso, e sembra non passare mai.|Una voglia dura pochi minuti. Se le dai da mangiare, si ripresenta; se non lo fai, si spegne da sola e non lascia niente.|Più corta di una canzone alla radio.",
 "Tutto qui|Tutto qui? Doveva esserci qualcosa di più.|Non c’era niente di più: solo un meccanismo semplice, venduto come un mistero. Chi lo ha capito non ha bisogno d’altro.|Dietro il sipario non c’era nessun mago.",
-"Il jolly|Hai pescato il jolly.|La sigaretta non ha niente in mano. Il mazzo truccato ce l’hai tu.|Non si bluffa con chi ha visto le carte."
+"Il jolly|Il jolly sei tu.|La sigaretta ha una carta sola: la voglia. Tu ne hai tante: aspettare, respirare, uscire, chiamare qualcuno. E la voglia passa anche se non fumi.|Lei ha una carta. Tu hai il mazzo."
 ].map(function(r){var a=r.split("|");return{t:a[0],g:a[1],s:a[2],c:a[3]}});
 
 /* Ogni frase del joker ha la sua faccia */
@@ -520,10 +520,15 @@ var ap=R("ap",0)+1;Wr("ap",ap);
 var FACCIA=ap<=3?["Vuoi fumare?!",4]:BTN[Math.floor(Math.random()*BTN.length)];
 $("btT").textContent=FACCIA[0];$("btI").src="joker-"+FACCIA[1]+".webp";
 
+/* Un solo jolly per giro (29/12/2026, Papa: «troppi jolly»): sta nel mazzo con le 101 carte,
+   mai tra le prime 15 pescate. Prima usciva 1 volta su 15. */
 function draw(){
-  if(Math.random()<1/15)return JK;
-  var d=R("deck2",[]).filter(function(i){return i<JK});
-  if(!d.length){d=[];for(var i=0;i<JK;i++)d.push(i);for(var k=d.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=d[k];d[k]=d[j];d[j]=x}}
+  var d=R("deck2",[]).filter(function(i){return i>=0&&i<=JK});
+  if(!d.length){
+    for(var i=0;i<JK;i++)d.push(i);
+    for(var k=d.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=d[k];d[k]=d[j];d[j]=x}
+    d.splice(Math.floor(Math.random()*(JK-14)),0,JK); /* si pesca dal fondo dell'elenco */
+  }
   var r=d.pop();Wr("deck2",d);return r;
 }
 function go(n){["home","sc","el","cp","cm","ai","pr"].forEach(function(v){$(v).hidden=v!==n});document.body.classList.toggle("scuro",n==="cp"||n==="cm")}
@@ -927,7 +932,8 @@ document.addEventListener("deviceready",function(){controllaVersione();document.
 var NOVITA=[
   {n:1,v:["Nuova pagina «Aiuto e Privacy», con il Telefono Verde contro il Fumo.","Cinque riflessioni riscritte, più chiare.","Stima del risparmio più precisa.","Dopo ogni aggiornamento trovi qui le novità."]},
   {n:2,v:["La Privacy completa si legge dentro l'app, anche senza internet."]},
-  {n:3,v:["Le carte si cambiano anche scorrendo: a sinistra la prossima, a destra quella di prima."]}
+  {n:3,v:["Le carte si cambiano anche scorrendo: a sinistra la prossima, a destra quella di prima."]},
+  {n:4,v:["Il jolly è più raro e ha un messaggio nuovo, più chiaro."]}
 ];
 function chiudiNovita(){$("nov").hidden=true}
 $("novB").onclick=chiudiNovita;
