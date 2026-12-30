@@ -253,6 +253,15 @@ body.scuro{background:#000}
 .pr-t h2{font-size:20px;margin:22px 0 6px;color:#8A6420}.pr-t p,.pr-t li{font-size:16px;line-height:1.5}.pr-t p{margin:0 0 10px}.pr-t ul{margin:0 0 10px;padding-left:20px}.pr-t .mu{color:var(--mu);font-size:15px}.pr-t a{color:inherit}
 :root[data-theme="dark"] .pr-t h2{color:#E0B04A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pr-t h2{color:#E0B04A}}
+/* Niente più scorrimento di lato nelle impostazioni (30/12/2026, screenshot di Papa): sul telefono il carattere
+   è più largo (Noto Serif) e i 3 pulsanti uscivano dallo schermo. Ora si dividono lo spazio e vanno a capo. */
+.cp-sc,.ai-sc,.list{overflow-x:hidden}
+.seg{gap:8px}
+.seg button,#rPa .seg button{flex:1 1 0;min-width:0;height:54px;padding:0 2px;font-size:13.5px;line-height:1.15;white-space:normal}
+.cp-l,.cp-l2{white-space:normal;line-height:1.2;overflow:visible}
+.cp-pr{height:42px;line-height:21px;white-space:normal;margin:-2px 0 10px;overflow:hidden}
+.pm{padding:8px 0}
+.cp-top{grid-template-columns:40px 1fr 40px}.cp-top h1{font-size:18px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -935,7 +944,8 @@ var NOVITA=[
   {n:1,v:["Nuova pagina «Aiuto e Privacy», con il Telefono Verde contro il Fumo.","Cinque riflessioni riscritte, più chiare.","Stima del risparmio più precisa.","Dopo ogni aggiornamento trovi qui le novità."]},
   {n:2,v:["La Privacy completa si legge dentro l'app, anche senza internet."]},
   {n:3,v:["Le carte si cambiano anche scorrendo: a sinistra la prossima, a destra quella di prima."]},
-  {n:4,v:["Il jolly è più raro e ha un messaggio nuovo, più chiaro."]}
+  {n:4,v:["Il jolly è più raro e ha un messaggio nuovo, più chiaro."]},
+  {n:5,v:["Impostazioni delle comparse sistemate: tutto centrato e niente più testi tagliati."]}
 ];
 function chiudiNovita(){$("nov").hidden=true}
 $("novB").onclick=chiudiNovita;
